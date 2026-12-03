@@ -1,6 +1,6 @@
 # Syntax and Grammar
 
-> Verified against crush-ast `7f3fef31` (main, 2026-11-16): every runnable block on this
+> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03): every runnable block on this
 > page was compiled and run with that build.
 
 This chapter covers the lexical structure and grammar that the Crush parser

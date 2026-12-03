@@ -3,7 +3,7 @@
 Every program here is CASM **text assembly** — the form you can write by hand and run
 with `crush-run run FILE.cvms --cap io.print` (`.cvms` since crush-ast v0.10.0; a
 `.casm` file of text still runs, with a note to rename it) — and every one is executed by this
-guide's checker against crush-ast `7f3fef31`, with the output shown. The JSON IR is
+guide's checker against crush-ast `dc0d0278`, with the output shown. The JSON IR is
 covered in [Program Structure](structure.md) and
 [Serialization](serialization.md). Opcode details are in the
 [Instruction Reference](instructions.md).

@@ -1,6 +1,6 @@
 # Capability System
 
-> Verified against crush-ast `7f3fef31` (main, 2026-11-16).
+> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).
 
 Crush programs can't touch the outside world directly. Every interaction with the
 host — printing, reading a file, making an HTTP request, spawning a process,
@@ -304,7 +304,7 @@ tcp.close(s)
 
 <!-- check: output -->
 ```text
-caught: error(tcp.recv: tcp.recv: timed out after 100 ms)
+caught: error(tcp.recv: timed out after 100 ms)
 late
 true
 ```

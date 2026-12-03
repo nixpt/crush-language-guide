@@ -1,6 +1,6 @@
 # Structs, Methods and Kinds
 
-> Verified against crush-ast `7f3fef31` (main, 2026-11-16). New since the 0.3 line:
+> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03). New since the 0.3 line:
 > `impl`, `trait`, `@kind` and struct patterns (crush-ast CRUSH-zorro-41/43, the
 > COSM object model).
 

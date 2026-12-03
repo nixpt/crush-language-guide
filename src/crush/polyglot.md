@@ -1,6 +1,6 @@
 # Polyglot Programming
 
-> Verified against crush-ast `7f3fef31` (main, 2026-11-16), with Python 3.14, Node 26 and
+> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03), with Python 3.14, Node 26 and
 > bash 5.3 on the host.
 
 A Crush program can embed code from other languages with `@language { ... }`

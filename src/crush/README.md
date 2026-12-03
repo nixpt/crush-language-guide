@@ -1,6 +1,6 @@
 # Crush Overview
 
-> Verified against crush-ast `7f3fef31` (main, 2026-11-16).
+> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).
 
 **Crush** is a small, capability-based scripting language with polyglot blocks,
 and the toolchain around it: a parser, a compiler to bytecode, a sandboxed VM,
@@ -29,11 +29,12 @@ when something doesn't.
 
 ## New since 0.9.0
 
-At the pinned commit (main after v0.11.2); each item links to its page.
+Up to the pinned commit (v0.13.0); each item links to its page.
 
 - **Imports and packages.** `import a.b [as x] [{ f }]` loads `.crush` files at
   compile time, through `-L`, `CRUSH_PATH` and crush-pkg dependencies; `pub fn` is
-  accepted, not enforced yet; a struct or trait name declared in two files is a
+  enforced per package (since v0.12.0) and a dependency's own dependencies resolve
+  (v0.13.0); a struct or trait name declared in two files is a
   compile error. ([Modules](modules.md))
 - **`catch` catches run-time faults**: division by zero, a bad index, a failing
   capability. ([Control Flow](control_flow.md#what-catch-catches))
@@ -131,7 +132,7 @@ far: 25
 | Closures and function values | works on the VM; AOT refuses them by name |
 | Structs, `impl`, `trait`, `@kind`, struct patterns | works on the VM; AOT refuses method calls by name |
 | `spawn` / `yield` / `await`, `parallel_map` | works on the VM |
-| `import` (multi-file programs), crush-pkg packages | works, resolved at compile time; `pub` is accepted on `fn` and not enforced yet ([Modules](modules.md)) |
+| `import` (multi-file programs), crush-pkg packages | works, resolved at compile time; visibility is per package, a private function used from another package is the warning `W-VIS01` ([Modules](modules.md)) |
 | Capabilities, `@capabilities`, the standard library | works; the standard library is on by default |
 | Polyglot: Python, JavaScript (declared `->` outputs), Bash | works (host authority by default); `@bash` reads the Crush variables it names as `$name` |
 | Polyglot sandbox | opt-in build, verified on Linux with `bwrap` |

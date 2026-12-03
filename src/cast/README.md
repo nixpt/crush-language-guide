@@ -12,7 +12,7 @@ produce it from other languages, and an AI agent can write it directly (see
 ```
 
 This page is the schema reference. It is derived from `crates/crush-cast/src/lib.rs`
-in crush-ast (verified against `7f3fef31`, 2026-11-16); the examples are accepted by `crush_cast::validate_json`,
+in crush-ast (verified against `dc0d0278`, 2026-11-16); the examples are accepted by `crush_cast::validate_json`,
 compiled and run by this guide's checker.
 
 ## Document structure

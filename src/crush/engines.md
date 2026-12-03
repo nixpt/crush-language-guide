@@ -1,7 +1,7 @@
 # Engines, AOT and Walkers
 
 > Verified against crush-ast `bad81048` (v0.9.0, 2026-10-31), with rustc 1.96, gcc, Python
-> 3.14 and Node 26 on the host. The page's checked blocks also pass at `7f3fef31`;
+> 3.14 and Node 26 on the host. The page's checked blocks also pass at `dc0d0278`;
 > the AOT and walker transcripts were not re-run there.
 
 One Crush program can run on several engines. crush-ast's rule for them is

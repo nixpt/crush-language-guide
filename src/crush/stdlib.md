@@ -1,6 +1,6 @@
 # Standard Library
 
-> Verified against crush-ast `7f3fef31` (main, 2026-11-16).
+> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).
 
 Crush's "standard library" is a set of **capabilities** — dotted functions such
 as `str.split` and `math.sqrt` — that the host registers. It is *not* a module
@@ -23,9 +23,10 @@ pure computation and do no I/O; for files, network, time and processes see
 
 Arguments are positional and the arity is checked (`[runtime] str.replace takes 3
 arg(s), got 2`). Note that some predicates return `1`/`0` rather than
-`true`/`false` (for example `str.starts_with`, `str.ends_with`, `regex.test`,
-`collections.includes`), while `str.contains` returns a `Bool`, so compare with
-`== 1` rather than assuming a `Bool`.
+`true`/`false` (for example `regex.test` and `collections.includes`), while the
+`str.contains`, `str.starts_with` and `str.ends_with` predicates return a `Bool`
+(`starts_with` / `ends_with` returned `1`/`0` before v0.12.0). Test a predicate's
+result as a condition rather than comparing it with `== 1` or `== true`.
 
 ## Strings — `str.*`
 
@@ -35,7 +36,7 @@ arg(s), got 2`). Note that some predicates return `1`/`0` rather than
 | `str.join(array, delim)` | string |
 | `str.trim(s)`, `str.trim_start(s)`, `str.trim_end(s)` | string |
 | `str.replace(s, old, new)` | string |
-| `str.contains(s, sub)`, `str.starts_with(s, p)`, `str.ends_with(s, p)` | truthy |
+| `str.contains(s, sub)`, `str.starts_with(s, p)`, `str.ends_with(s, p)` | `Bool` |
 | `str.to_upper(s)`, `str.to_lower(s)` | string |
 | `str.pad_left(s, width, fill)`, `str.pad_right(s, width, fill)` | string |
 | `str.repeat(s, n)` | string |

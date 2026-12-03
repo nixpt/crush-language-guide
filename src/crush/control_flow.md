@@ -1,6 +1,6 @@
 # Control Flow
 
-> Verified against crush-ast `7f3fef31` (main, 2026-11-16).
+> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).
 
 Crush has `if`/`else`, `while`, `for`, `break`/`continue`, a `match` expression,
 and `try`/`catch`/`throw`. Conditions are type-checked and must be `Bool`.
@@ -320,7 +320,7 @@ An uncaught `throw` ends the program with `[runtime] uncaught error: <value>`.
 ### What `catch` catches
 
 `try`/`catch` handles values raised with `throw`, and, since crush-ast
-CRUSH-393 (on main after v0.11.2), also **runtime faults**: division by zero, an out-of-range index, a
+CRUSH-393 (v0.12.0 and later), also **runtime faults**: division by zero, an out-of-range index, a
 runtime type error, a failing host capability (a missing file for `fs.read`, a
 network timeout). The caught value is an error value that prints as
 `error(<message>)`:
