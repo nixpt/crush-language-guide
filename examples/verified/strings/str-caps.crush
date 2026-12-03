@@ -1,6 +1,6 @@
 // The str.* capabilities are standard library: on by default, no flag needed.
-// Predicates disagree on their result type: str.contains returns a Bool,
-// str.starts_with / str.ends_with return 1 or 0.
+// str.contains, str.starts_with and str.ends_with all return a Bool
+// (starts_with / ends_with returned 1 or 0 before crush-ast #511).
 print(str.split("a,b,c", ","))
 print(str.join(["a", "b"], "-"))
 print("[" + str.trim("  x  ") + "]")

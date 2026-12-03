@@ -21,7 +21,7 @@ Edited code keeps the example's grants.
 
 The Run button uses **crush-web**, the WebAssembly build of the Crush VM that also
 powers the [playground](https://crushlang.org/playground/). It is the same compiler
-and VM as `crush-run` (the book's copy is built from crush-ast `7f3fef31`, the commit this guide is
+and VM as `crush-run` (the book's copy is built from crush-ast `dc0d0278`, the commit this guide is
 verified against), and it grants the same way:
 
 - **Always granted:** what `crush run` grants with no flags: `print` /
@@ -123,10 +123,10 @@ behaves like that `python3 -c` run:
 Natively, `crush-run --fs` works on real files under `--fs-root`, and the guide's
 `--fs` examples are checked in an empty one.
 
-> **Off at the pinned commit.** The book does not grant the filesystem right now,
-> so `--fs` examples are labelled as needing the host: the crush-web build of
-> crush-ast `7f3fef31` crashes before running anything when it is given the
-> in-memory filesystem (see `src/play/pkg/PROVENANCE.md`). What follows is how
+> **Off for now.** The book does not grant the filesystem yet, so `--fs`
+> examples are labelled as needing the host. The crush-web crash with the
+> in-memory filesystem is fixed in crush-ast v0.13.0 (#534, see
+> `src/play/pkg/PROVENANCE.md`); turning the grant on is a follow-up. What follows is how
 > the grant works when it is on.
 
 In the browser, a run granted the filesystem gets an **empty directory of its own, in memory**, which disappears

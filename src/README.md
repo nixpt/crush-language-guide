@@ -12,7 +12,7 @@ toolchain that runs it: a compiler to bytecode, a sandboxed VM, and an
 intermediate representation (CAST) that other languages can be translated into.
 
 > **Alpha.** This guide documents what the toolchain does today, verified against
-> crush-ast `7f3fef31` (main, 2026-11-16): every `crush` example on these pages is
+> crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03): every `crush` example on these pages is
 > compiled and run by `scripts/check-examples.py`, and a corpus of 130 standalone
 > programs with their exact output lives in `examples/verified/`
 > ([The Verified Corpus](verified-corpus.md)). Features that exist in the design but

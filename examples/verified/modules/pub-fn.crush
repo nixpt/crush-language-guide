@@ -1,7 +1,7 @@
-// `pub fn` (and `pub async fn`) is accepted and NOT enforced yet (crush-ast
-// #518): the parser drops `pub`, so cube, which has no `pub`, is importable
-// from another file just like square. Planned: a W-VIS01 warning for a
-// non-pub name used from another package (#519), an error before 1.0 (#524).
+// Within one package `pub` changes nothing: shapes.crush is a sibling file of this
+// program, in the same package, so cube, which has no `pub`, is callable from
+// here just like square. Across packages it is the warning W-VIS01: see
+// pub-cross-package.
 import shapes
 print(shapes.square(3))
 print(shapes.cube(2))

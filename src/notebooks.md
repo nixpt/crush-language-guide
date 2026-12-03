@@ -67,7 +67,7 @@ and the cell kinds it does not run yet are described in the
 | Between examples | every run starts fresh | cells share a session | one program per file |
 
 The kernel is `crush-notebook-kernel` 0.3.0, built on crush-ast 0.9.0 (the newest
-published kernel), while the guide is verified against crush-ast `7f3fef31`, which is
+published kernel), while the guide is verified against crush-ast `dc0d0278`, which is
 newer. Cells that use something added since 0.9.0 (catching run-time faults,
 `a.pop()`, calling any expression, `regex.match`, exponent literals,
 `process.exec`'s result map) behave in the notebook as in 0.9.0 until a kernel built

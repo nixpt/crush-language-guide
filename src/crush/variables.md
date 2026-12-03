@@ -1,6 +1,6 @@
 # Variables and Scoping
 
-> Verified against crush-ast `7f3fef31` (main, 2026-11-16).
+> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).
 
 This chapter covers declaration, assignment, and the scoping rules the compiler
 enforces today.

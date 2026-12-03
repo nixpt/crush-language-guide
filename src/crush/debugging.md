@@ -1,6 +1,6 @@
 # Debugging
 
-> Verified against crush-ast `7f3fef31` (main, 2026-11-16).
+> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).
 
 `crush debug FILE` (the same program as `crush-debug FILE`) runs a program under a
 debugger: breakpoints by source line, single-stepping, watchpoints on a variable, and

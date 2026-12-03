@@ -1,6 +1,6 @@
 # Concurrency
 
-> Verified against crush-ast `7f3fef31` (main, 2026-11-16). New since the 0.3 line
+> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03). New since the 0.3 line
 > (crush-ast #161, #174/#177, #175, CRUSH-251 step 5).
 
 Crush has two kinds of concurrency:

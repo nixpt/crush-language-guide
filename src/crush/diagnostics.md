@@ -1,6 +1,6 @@
 # Errors and Diagnostics
 
-> Verified against crush-ast `7f3fef31` (main, 2026-11-16).
+> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).
 
 This page is about how the tools *report* a problem; the language's own
 `try`/`catch`/`throw` is in [Control Flow](control_flow.md#errors-try--catch--throw).
