@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-1e90dcd6.js";
+            window.path_to_searchindex_js = "../searchindex-f7be1452.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-1f29af52.js"></script>
@@ -185,7 +185,7 @@
 <p class="crush-notebook-link"><a href="../notebooks/crush/modules.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="../notebooks.html">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16). Every behaviour on this
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03). Every behaviour on this
 page was run with that build. The programs live in the verified corpus,
 <a href="https://github.com/nixpt/crush-language-guide/tree/main/examples/verified/modules"><code>examples/verified/modules/</code></a>,
 each with the modules it imports in a <code>NAME.files/</code> directory beside it, and
@@ -270,14 +270,9 @@ no init code and there is no hidden init order. Write a function for a constant
 (<code>a top-level statement in imported module</code>). Exporting is not how modules work
 in Crush; see <a href="#visibility-and-pub">Visibility</a> for what decides what another file
 can call.</p>
-<p>Imports go at the <strong>top level</strong> of a file. One inside a function is refused
-(<code>`import` inside `fn f`: imports go at the top level of a file</code>).</p>
-<blockquote>
-<p><strong>Pitfall.</strong> An <code>import</code> inside <code>fn main() { … }</code> is accepted and works at this
-commit, although crush-ast’s import design says imports inside a function are
-refused. Don’t rely on it; put imports at the top of the file. The corpus program
-<code>modules/import-in-main-pitfall</code> records the current behaviour.</p>
-</blockquote>
+<p>Imports go at the <strong>top level</strong> of a file. One inside a function, <code>fn main</code>
+included, is refused (<code>`import` inside `fn main`: imports go at the top level of a file</code>; corpus <code>modules/import-in-main</code>). Up to v0.11 an import inside <code>fn main</code>
+was accepted; it is an error since v0.12.0.</p>
 <h2 id="where-modules-are-found"><a class="header" href="#where-modules-are-found">Where modules are found</a></h2>
 <p><code>import a.b</code> looks for <code>a/b.crush</code>, in this order; the first hit wins:</p>
 <ol>
@@ -314,7 +309,7 @@ a function of the module: a struct <strong>literal</strong> is recognised only i
 declares the struct, so <code>Rect { w: 1, h: 2 }</code> in the importer is
 <code>[compile] Undefined variable: Rect</code>.</p>
 <!-- check: compile -->
-<div class="crush-block" data-crush="none" data-src="crush/modules.md:152" data-why="a fragment: it compiles, but needs setup from the surrounding text to run">
+<div class="crush-block" data-crush="none" data-src="crush/modules.md:149" data-why="a fragment: it compiles, but needs setup from the surrounding text to run">
 <pre><code class="language-crush">// shapes.crush
 struct Rect { w: Int, h: Int }
 impl Rect {
@@ -325,7 +320,7 @@ fn rect(w, h) { return Rect { w: w, h: h } }
 </div>
 
 <!-- check: skip multi-file program: examples/verified/modules/struct-from-module -->
-<div class="crush-block" data-crush="none" data-src="crush/modules.md:162" data-why="not a standalone program: multi-file program: examples/verified/modules/struct-from-module">
+<div class="crush-block" data-crush="none" data-src="crush/modules.md:159" data-why="not a standalone program: multi-file program: examples/verified/modules/struct-from-module">
 <pre><code class="language-crush">import shapes
 let r = shapes.rect(2, 3)
 print(r)
@@ -346,7 +341,7 @@ print(r.area())
 in two files, whether two modules or a module and the file that imports it, is a
 compile error that names both files (crush-ast #527):</p>
 <!-- check: compile -->
-<div class="crush-block" data-crush="none" data-src="crush/modules.md:187" data-why="a fragment: it compiles, but needs setup from the surrounding text to run">
+<div class="crush-block" data-crush="none" data-src="crush/modules.md:184" data-why="a fragment: it compiles, but needs setup from the surrounding text to run">
 <pre><code class="language-crush">// plane.crush
 struct Point { x: Int, y: Int }
 fn origin() { return Point { x: 0, y: 0 } }
@@ -354,7 +349,7 @@ fn origin() { return Point { x: 0, y: 0 } }
 </div>
 
 <!-- check: compile -->
-<div class="crush-block" data-crush="none" data-src="crush/modules.md:194" data-why="a fragment: it compiles, but needs setup from the surrounding text to run">
+<div class="crush-block" data-crush="none" data-src="crush/modules.md:191" data-why="a fragment: it compiles, but needs setup from the surrounding text to run">
 <pre><code class="language-crush">// map.crush
 struct Point { lat: Float, lon: Float }
 fn here() { return Point { lat: 27.7, lon: 85.3 } }
@@ -362,7 +357,7 @@ fn here() { return Point { lat: 27.7, lon: 85.3 } }
 </div>
 
 <!-- check: skip multi-file program: examples/verified/modules/kind-clash -->
-<div class="crush-block" data-crush="none" data-src="crush/modules.md:201" data-why="not a standalone program: multi-file program: examples/verified/modules/kind-clash">
+<div class="crush-block" data-crush="none" data-src="crush/modules.md:198" data-why="not a standalone program: multi-file program: examples/verified/modules/kind-clash">
 <pre><code class="language-crush">import plane
 import map
 print(plane.origin())
@@ -397,7 +392,7 @@ directory of that entry. The entry’s own directory (<code>src/</code>) is sear
 package’s other files, as for any file. A package name wins over a file of the same
 name on the search path.</p>
 <!-- check: skip a crush-pkg package: needs its capsule.toml and the mathlib dependency -->
-<div class="crush-block" data-crush="none" data-src="crush/modules.md:243" data-why="not a standalone program: a crush-pkg package: needs its capsule.toml and the mathlib dependency">
+<div class="crush-block" data-crush="none" data-src="crush/modules.md:240" data-why="not a standalone program: a crush-pkg package: needs its capsule.toml and the mathlib dependency">
 <pre><code class="language-crush">// app/src/main.crush
 import mathlib { greet }      // ../mathlib/src/lib.crush
 import mathlib.extra          // ../mathlib/src/extra.crush
@@ -422,24 +417,56 @@ ok!
 </code></pre>
 <p>This was run by hand at the pinned commit (the corpus runs <code>crush-run</code> only), with
 <code>mathlib/src/lib.crush</code> as <code>crush-pkg new mathlib --lib</code> writes it
-(<code>fn greet(who) { return "hello, " + who }</code>), <code>mathlib/src/extra.crush</code> defining
+(<code>pub fn greet(who) { return "hello, " + who }</code>; the scaffold marks it <code>pub</code> since
+v0.12.0, see <a href="#visibility-and-pub">Visibility</a>), <code>mathlib/src/extra.crush</code> defining
 <code>twice</code>, and <code>app/src/util.crush</code> defining <code>shout</code>. Package names resolve only
 through <code>crush-pkg</code>: <code>crush-run run src/main.crush</code> in the same directory says
 <code>`import mathlib`: module not found</code>. An entry file with no <code>import</code> at all is
 built the older way, with the dependencies’ entry files pasted into one source.</p>
+<h3 id="dependencies-of-dependencies"><a class="header" href="#dependencies-of-dependencies">Dependencies of dependencies</a></h3>
+<p>Since v0.13.0 (crush-ast #613) <code>crush-pkg</code> follows each dependency’s own
+<code>[[dependencies]]</code> (path or git) recursively into one graph. With <code>app</code> depending on
+<code>mid</code> and <code>mid</code> depending on <code>base</code>, only <code>app/capsule.toml</code> needs the <code>mid</code> row:</p>
+<pre><code class="language-text">$ cd app &amp;&amp; crush-pkg run
+building app v0.1.0
+  resolved dep mid -&gt; /tmp/tp/app/../mid/src/lib.crush
+  resolved dep base -&gt; /tmp/tp/app/../mid/../base/src/lib.crush
+  compiled /tmp/tp/app/src/main.crush -&gt; 3 function(s), 47 byte(s)
+  deps: mid, base
+  wrote /tmp/tp/app/target/app.cvm1
+  wrote /tmp/tp/app/target/app.casm
+running app v0.1.0
+hello, app!
+hello, direct
+</code></pre>
+<p>(<code>mid/src/lib.crush</code> has <code>import base { greet }</code> and <code>pub fn shout(who) { return greet(who) + "!" }</code>;
+<code>app/src/main.crush</code> has <code>import mid { shout }</code> and <code>import base { greet }</code> and prints
+<code>shout("app")</code> and <code>greet("direct")</code>.) The graph is flat: <code>app</code> can import <code>base</code>
+directly, although it does not list it. Two cases are refused:</p>
+<pre><code class="language-text">crush-pkg[E-BUILDER]: dependency cycle detected: mid -&gt; base -&gt; mid
+crush-pkg[E-BUILDER]: dependency 'base' conflict: 'mid' requires path /tmp/tp/base but 'app' requires path /tmp/tp/base2
+</code></pre>
+<p>(a cycle, and the same dependency name required from two different sources, tags
+or revisions). Run by hand with <code>crush-pkg</code> built from v0.13.0; as with the rest of
+this section, the corpus cannot re-check it.</p>
 <h2 id="visibility-and-pub"><a class="header" href="#visibility-and-pub">Visibility and <code>pub</code></a></h2>
-<p><strong>Today every function of a module can be imported</strong>, by qualified call or by a
-selective import. Nothing is private.</p>
+<p>Visibility is <strong>per package</strong> (crush-ast #519, since v0.12.0). A <em>package</em> is a
+property of the file, not of how it was imported: the longest of these roots that
+contains the file’s real path.</p>
 <ul>
-<li>A leading <code>__</code> is a naming convention for “internal”. It hides the name from
-the “it defines: …” lists in error messages, and that is all it does:
-<code>geom.__unit()</code> and <code>import geom { __unit }</code> both work
-(corpus <code>modules/private-convention</code>).</li>
-<li><strong><code>pub fn</code></strong> (and <code>pub async fn</code>) is accepted and <strong>not enforced</strong>: the parser
-drops <code>pub</code>, so a function with <code>pub</code> and one without behave the same, in the
-file that declares them and from another file (crush-ast #518):</li>
+<li>the <strong>root package</strong>: the directory of the file you run, and everything under it;</li>
+<li>each <strong>crush-pkg package</strong> (a dependency’s own directory);</li>
+<li>each <strong><code>-L</code> / <code>CRUSH_PATH</code> directory</strong>: one package per directory.</li>
 </ul>
-<div class="crush-block" data-crush="run" data-src="crush/modules.md:288" data-expect="5
+<p>So <code>main.crush</code> and a sibling <code>util.crush</code> share a package, and a library found
+through <code>-L lib</code> is another one.</p>
+<ul>
+<li>Without <code>pub</code>, a function is visible to every file of <strong>its own package</strong>.</li>
+<li><code>pub fn</code> (and <code>pub async fn</code>) <strong>exports</strong> it to other packages.</li>
+<li>Inside one package <code>pub</code> changes nothing, so a function with <code>pub</code> and one without
+behave the same for a sibling file (corpus <code>modules/pub-fn</code>).</li>
+</ul>
+<div class="crush-block" data-crush="run" data-src="crush/modules.md:325" data-expect="5
 -1
 ">
 <pre><code class="language-crush">pub fn add(a, b) { return a + b }
@@ -454,8 +481,9 @@ print(sub(2, 3))
 -1
 </code></pre>
 <!-- check: skip multi-file program: examples/verified/modules/pub-fn -->
-<div class="crush-block" data-crush="none" data-src="crush/modules.md:302" data-why="not a standalone program: multi-file program: examples/verified/modules/pub-fn">
-<pre><code class="language-crush">// shapes.crush has `pub fn square(n)` and plain `fn cube(n)`
+<div class="crush-block" data-crush="none" data-src="crush/modules.md:339" data-why="not a standalone program: multi-file program: examples/verified/modules/pub-fn">
+<pre><code class="language-crush">// shapes.crush, next to this file, has `pub fn square(n)` and plain `fn cube(n)`:
+// the same package, so both are callable
 import shapes
 print(shapes.square(3))
 print(shapes.cube(2))
@@ -465,37 +493,66 @@ print(shapes.cube(2))
 <pre><code class="language-text">9
 8
 </code></pre>
-<ul>
-<li><strong><code>pub struct</code></strong> and <strong><code>pub trait</code></strong> do not parse yet. <code>pub</code> is not a keyword,
-so the compiler reads a variable named <code>pub</code> and refuses the program:</li>
-</ul>
-<!-- check: error -->
-<div class="crush-block" data-crush="fail" data-src="crush/modules.md:318" data-why="this example shows a compile error">
-<pre><code class="language-crush">pub struct P { x: Int }
-print(P { x: 1 })
+<h3 id="using-a-private-function-from-another-package"><a class="header" href="#using-a-private-function-from-another-package">Using a private function from another package</a></h3>
+<p>A use of a function that is not <code>pub</code>, from another package (<code>q.f(…)</code>, a reference
+<code>q.f</code>, <code>import q { f }</code>), is the <strong>warning <code>W-VIS01</code></strong>. It goes to stderr, and the
+program compiles and runs exactly as before (corpus <code>modules/pub-cross-package</code>: a
+library under <code>-L lib</code> with <code>pub fn square</code>, <code>pub fn use_cube</code> and a private
+<code>fn cube</code>, used from the program). The compiler prints:</p>
+<pre><code class="language-text">[warning] [W-VIS01] m1.crush:4: `cube` is not `pub` in lib/shapes/shapes.crush, so it is private to the library directory lib; this use (the call `shapes.cube(…)`) is in the root package
+  hint: add `pub` to `fn cube` in lib/shapes/shapes.crush if other packages may use it (this warning becomes an error before 1.0, #524)
+  lib/shapes/shapes.crush has a `pub`, so the names it does not mark are private to the library directory lib: cube, twice_square (`pub`: square, use_cube)
 </code></pre>
-</div>
-
-<pre><code class="language-text">[compile] Undefined variable: pub
-</code></pre>
-<p><code>pub trait Shape { … }</code> gives the same error. A field cannot be marked <code>pub</code>
-either: <code>struct P { pub x: Int }</code> is a parse error (<code>Expected `}` but found `x` </code>),
-because <code>pub</code> is read as a field name with no type. <code>struct P { pub: Int }</code> is legal
-and declares a field called <code>pub</code>.</p>
-<h3 id="what-is-planned"><a class="header" href="#what-is-planned">What is planned</a></h3>
-<p>This is <strong>planned work, not present behaviour</strong>. crush-ast’s visibility design
-(<code>docs/design/visibility-and-packages.md</code>) makes visibility per <strong>package</strong>:</p>
+<p>and the program’s stdout is still <code>9</code>, <code>8</code>, <code>8</code>. <code>crushc -C --deny-warnings</code> fails
+on <code>W-VIS01</code>; <code>crush-run</code> has no such flag, so its run goes on.</p>
+<p>Two more diagnostics:</p>
 <ul>
-<li>without <code>pub</code>, a function is visible to every file of its own package; <code>pub</code>
-exports it to other packages;</li>
-<li>the first step (crush-ast #519) records <code>pub</code>, accepts <code>pub struct</code> and
-<code>pub trait</code>, and makes a use of a non-<code>pub</code> function from another package a
-<strong>warning</strong>, <code>W-VIS01</code>; a module with no <code>pub</code> anywhere stays all-public then;</li>
-<li>the warning becomes an <strong>error</strong> before the 1.0 feature freeze of 2026-12-31
-(crush-ast #524).</li>
+<li><strong><code>N-VIS01</code></strong>, a note: a module with <strong>no <code>pub</code> anywhere</strong> stays all-public (the
+legacy rule, so old libraries keep working) and gets one note when another package
+uses it (corpus <code>modules/pub-legacy</code>). As soon as the module marks one function
+<code>pub</code>, the others are private.</li>
+<li><strong><code>W-VIS02</code></strong>: <code>pub fn __x</code>. The <code>__</code> prefix says “internal”, <code>pub</code> says
+“exported”, so it is flagged. A leading <code>__</code> is otherwise only a naming
+convention: it hides the name from the “it defines: …” lists in error messages
+(corpus <code>modules/private-convention</code>).</li>
 </ul>
-<p>So: mark the functions other packages should call with <code>pub</code> now. It costs
-nothing today, and it is what the warning will check.</p>
+<h3 id="pub-struct-pub-trait-and-what-pub-does-not-cover"><a class="header" href="#pub-struct-pub-trait-and-what-pub-does-not-cover"><code>pub struct</code>, <code>pub trait</code>, and what <code>pub</code> does not cover</a></h3>
+<p><code>pub struct</code> and <code>pub trait</code> parse and run (they were <code>Undefined variable: pub</code>
+before v0.12.0; corpus <code>modules/pub-struct</code>, <code>modules/pub-trait</code>). <code>pub</code> is still a
+contextual word, not a keyword: it means something only in front of <code>fn</code>,
+<code>async fn</code>, <code>struct</code> and <code>trait</code>.</p>
+<ul>
+<li><strong>Only functions are checked.</strong> Kind (<code>struct</code> / <code>trait</code>) names stay one global
+namespace and are not visibility-checked yet (crush-ast #523).</li>
+<li><strong>Fields</strong> cannot be marked <code>pub</code>: <code>struct P { pub x: Int }</code> is a parse error
+(<code>Expected `}` but found `x` </code>), because <code>pub</code> is read as a field name with no
+type. <code>struct P { pub: Int }</code> is legal and declares a field called <code>pub</code>. Member
+visibility is crush-ast #525; fields are writable from anywhere.</li>
+</ul>
+<h3 id="the-stage-2-gate-for-library-authors"><a class="header" href="#the-stage-2-gate-for-library-authors">The stage-2 gate for library authors</a></h3>
+<p>If you publish a library, check that it has no hidden reliance on the legacy rule:</p>
+<ul>
+<li>
+<p><code>crushc --list-exports FILE|DIR</code> lists each module’s <code>pub</code> and private names,
+or <code>legacy: no pub, everything public</code>:</p>
+<pre><code class="language-text">lib/legacy/legacy.crush: legacy: no pub, everything public
+  public: area
+lib/shapes/shapes.crush: pub
+  pub: square, use_cube
+  private: cube, twice_square
+</code></pre>
+</li>
+<li>
+<p><code>crushc -C --deny-legacy-visibility [-L DIR] FILE</code> turns <code>W-VIS01</code> into an
+error and a used legacy module into <code>E-VIS01</code> (exit 1); with <code>--list-exports</code> it
+fails on every importable legacy module. <code>crush-pkg build --deny-legacy-visibility</code>
+does both for a package. <code>crush-pkg new --lib</code> scaffolds a <code>pub fn greet</code>, so a new
+library passes it.</p>
+</li>
+</ul>
+<p>Before 1.0 (feature freeze 2026-12-31) the legacy rule is to end and <code>W-VIS01</code> to
+become an error (crush-ast #524; both are still warnings and notes at v0.13.0). Mark
+every function other packages should call with <code>pub</code> now.</p>
 <h2 id="remote-imports-and-other-forms"><a class="header" href="#remote-imports-and-other-forms">Remote imports and other forms</a></h2>
 <p><code>import @http "…"</code>, <code>import @git "…"</code>, <code>import @file "…"</code> and <code>use @mcp "…"</code> are
 compile errors: they are not supported yet. <code>use @lang python "math"</code> is a

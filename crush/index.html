@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-1e90dcd6.js";
+            window.path_to_searchindex_js = "../searchindex-f7be1452.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-1f29af52.js"></script>
@@ -185,7 +185,7 @@
 <p class="crush-notebook-link"><a href="../notebooks/crush/index.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="../notebooks.html">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <p><strong>Crush</strong> is a small, capability-based scripting language with polyglot blocks,
 and the toolchain around it: a parser, a compiler to bytecode, a sandboxed VM,
@@ -212,11 +212,12 @@ also in the repository (<a href="engines.html">Engines, AOT and Walkers</a>). Wa
 translate Python, JavaScript, Rust and other languages into the same CAST.</li>
 </ul>
 <h2 id="new-since-090"><a class="header" href="#new-since-090">New since 0.9.0</a></h2>
-<p>At the pinned commit (main after v0.11.2); each item links to its page.</p>
+<p>Up to the pinned commit (v0.13.0); each item links to its page.</p>
 <ul>
 <li><strong>Imports and packages.</strong> <code>import a.b [as x] [{ f }]</code> loads <code>.crush</code> files at
 compile time, through <code>-L</code>, <code>CRUSH_PATH</code> and crush-pkg dependencies; <code>pub fn</code> is
-accepted, not enforced yet; a struct or trait name declared in two files is a
+enforced per package (since v0.12.0) and a dependency’s own dependencies resolve
+(v0.13.0); a struct or trait name declared in two files is a
 compile error. (<a href="modules.html">Modules</a>)</li>
 <li><strong><code>catch</code> catches run-time faults</strong>: division by zero, a bad index, a failing
 capability. (<a href="control_flow.html#what-catch-catches">Control Flow</a>)</li>
@@ -251,7 +252,7 @@ v0.9.0 is the first release to have them. (<a href="../getting-started.html">Get
 <li><code>@bash</code> blocks can read Crush variables again, by <code>$name</code>. (<a href="polyglot.html#bash">Polyglot</a>)</li>
 </ul>
 <h2 id="hello-crush"><a class="header" href="#hello-crush">Hello, Crush</a></h2>
-<div class="crush-block" data-crush="run" data-src="crush/README.md:73" data-expect="Hello, Crush!
+<div class="crush-block" data-crush="run" data-src="crush/README.md:74" data-expect="Hello, Crush!
 ">
 <pre><code class="language-crush">print("Hello, Crush!")
 </code></pre>
@@ -265,7 +266,7 @@ v0.9.0 is the first release to have them. (<a href="../getting-started.html">Get
 <pre><code class="language-sh">crush run hello.crush
 </code></pre>
 <h2 id="a-taste"><a class="header" href="#a-taste">A taste</a></h2>
-<div class="crush-block" data-crush="run" data-src="crush/README.md:91" data-expect="far: 25
+<div class="crush-block" data-crush="run" data-src="crush/README.md:92" data-expect="far: 25
 ">
 <pre><code class="language-crush">struct Point { x: Int, y: Int }
 impl Point {
@@ -311,7 +312,7 @@ enforced.</li>
 <tr><td>Closures and function values</td><td>works on the VM; AOT refuses them by name</td></tr>
 <tr><td>Structs, <code>impl</code>, <code>trait</code>, <code>@kind</code>, struct patterns</td><td>works on the VM; AOT refuses method calls by name</td></tr>
 <tr><td><code>spawn</code> / <code>yield</code> / <code>await</code>, <code>parallel_map</code></td><td>works on the VM</td></tr>
-<tr><td><code>import</code> (multi-file programs), crush-pkg packages</td><td>works, resolved at compile time; <code>pub</code> is accepted on <code>fn</code> and not enforced yet (<a href="modules.html">Modules</a>)</td></tr>
+<tr><td><code>import</code> (multi-file programs), crush-pkg packages</td><td>works, resolved at compile time; visibility is per package, a private function used from another package is the warning <code>W-VIS01</code> (<a href="modules.html">Modules</a>)</td></tr>
 <tr><td>Capabilities, <code>@capabilities</code>, the standard library</td><td>works; the standard library is on by default</td></tr>
 <tr><td>Polyglot: Python, JavaScript (declared <code>-&gt;</code> outputs), Bash</td><td>works (host authority by default); <code>@bash</code> reads the Crush variables it names as <code>$name</code></td></tr>
 <tr><td>Polyglot sandbox</td><td>opt-in build, verified on Linux with <code>bwrap</code></td></tr>

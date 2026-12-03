@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-1e90dcd6.js";
+            window.path_to_searchindex_js = "searchindex-f7be1452.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-1f29af52.js"></script>
@@ -196,7 +196,7 @@ toolchain that runs it: a compiler to bytecode, a sandboxed VM, and an
 intermediate representation (CAST) that other languages can be translated into.</p>
 <blockquote>
 <p><strong>Alpha.</strong> This guide documents what the toolchain does today, verified against
-crush-ast <code>7f3fef31</code> (main, 2026-11-16): every <code>crush</code> example on these pages is
+crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03): every <code>crush</code> example on these pages is
 compiled and run by <code>scripts/check-examples.py</code>, and a corpus of 130 standalone
 programs with their exact output lives in <code>examples/verified/</code>
 (<a href="#the-verified-corpus">The Verified Corpus</a>). Features that exist in the design but
@@ -275,7 +275,7 @@ compiler running inside the agent-native OS.</p>
 <p>Crush is alpha software. This page gets you from a clean machine to a running
 program, and then shows how to embed the VM in a Rust application.</p>
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16), built from source as the
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03), built from source as the
 guide’s CI does. That commit is newer than the latest release, <strong>v0.11.2</strong>
 (2026-11-07): a few things on these pages (catching run-time faults, <code>a.pop()</code>,
 calling any expression, the struct-name clash error, <code>--max-wall-ms</code>, the
@@ -474,7 +474,7 @@ fn main() -&gt; anyhow::Result&lt;()&gt; {
     assert_eq!(result.output, "hello, cvm1\n");
     Ok(())
 }</code></pre>
-<p>Both snippets are compiled and run against crush-ast <code>7f3fef31</code> by
+<p>Both snippets are compiled and run against crush-ast <code>dc0d0278</code> by
 <code>scripts/check-examples.py --crush-ast</code>. <code>Runtime::new()</code> registers only the
 built-in primitives (<code>io.print</code>, <code>io.read</code>, …); to expose more — the standard
 library, filesystem, polyglot — build a <code>HostCaps</code> with <code>HostCapsBuilder</code> and pass
@@ -515,7 +515,7 @@ Edited code keeps the example’s grants.</p>
 <h2 id="what-runs-in-the-browser"><a class="header" href="#what-runs-in-the-browser">What runs in the browser</a></h2>
 <p>The Run button uses <strong>crush-web</strong>, the WebAssembly build of the Crush VM that also
 powers the <a href="https://crushlang.org/playground/">playground</a>. It is the same compiler
-and VM as <code>crush-run</code> (the book’s copy is built from crush-ast <code>7f3fef31</code>, the commit this guide is
+and VM as <code>crush-run</code> (the book’s copy is built from crush-ast <code>dc0d0278</code>, the commit this guide is
 verified against), and it grants the same way:</p>
 <ul>
 <li><strong>Always granted:</strong> what <code>crush run</code> grants with no flags: <code>print</code> /
@@ -614,10 +614,10 @@ that never finishes is stopped at the time limit the same way; the next
 <p>Natively, <code>crush-run --fs</code> works on real files under <code>--fs-root</code>, and the guide’s
 <code>--fs</code> examples are checked in an empty one.</p>
 <blockquote>
-<p><strong>Off at the pinned commit.</strong> The book does not grant the filesystem right now,
-so <code>--fs</code> examples are labelled as needing the host: the crush-web build of
-crush-ast <code>7f3fef31</code> crashes before running anything when it is given the
-in-memory filesystem (see <code>src/play/pkg/PROVENANCE.md</code>). What follows is how
+<p><strong>Off for now.</strong> The book does not grant the filesystem yet, so <code>--fs</code>
+examples are labelled as needing the host. The crush-web crash with the
+in-memory filesystem is fixed in crush-ast v0.13.0 (#534, see
+<code>src/play/pkg/PROVENANCE.md</code>); turning the grant on is a follow-up. What follows is how
 the grant works when it is on.</p>
 </blockquote>
 <p>In the browser, a run granted the filesystem gets an <strong>empty directory of its own, in memory</strong>, which disappears
@@ -696,7 +696,7 @@ and the cell kinds it does not run yet are described in the
 </table>
 </div>
 <p>The kernel is <code>crush-notebook-kernel</code> 0.3.0, built on crush-ast 0.9.0 (the newest
-published kernel), while the guide is verified against crush-ast <code>7f3fef31</code>, which is
+published kernel), while the guide is verified against crush-ast <code>dc0d0278</code>, which is
 newer. Cells that use something added since 0.9.0 (catching run-time faults,
 <code>a.pop()</code>, calling any expression, <code>regex.match</code>, exponent literals,
 <code>process.exec</code>’s result map) behave in the notebook as in 0.9.0 until a kernel built
@@ -761,7 +761,7 @@ one behaviour per program, each stored next to the exact output it produces. It 
 the evidence behind the chapters: every claim about the language was first
 observed by running one of these programs.</p>
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (the commit in the repository’s
+<p>Verified against crush-ast <code>dc0d0278</code> (the commit in the repository’s
 <code>CRUSH_AST_COMMIT</code> file). 150 programs.</p>
 </blockquote>
 <div class="table-wrapper">
@@ -819,7 +819,6 @@ changes and the corpus fails, which is the signal to update the guide.</p>
 </thead>
 <tbody>
 <tr><td><code>polyglot/header-comment-pitfall</code>: <code>//</code> on a block header → <code>Undefined variable</code></td><td><a href="https://github.com/nixpt/crush-ast/issues/266">#266</a></td></tr>
-<tr><td><code>modules/import-in-main-pitfall</code>: an <code>import</code> inside <code>fn main</code> is accepted (inside any other function it is refused)</td><td><a href="https://github.com/nixpt/crush-ast/issues/535">crush-ast#535</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -843,7 +842,7 @@ against the pinned crush-ast commit on every pull request.</p>
 <p class="crush-notebook-link"><a href="notebooks/crush/index.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <p><strong>Crush</strong> is a small, capability-based scripting language with polyglot blocks,
 and the toolchain around it: a parser, a compiler to bytecode, a sandboxed VM,
@@ -870,11 +869,12 @@ also in the repository (<a href="#engines-aot-and-walkers">Engines, AOT and Walk
 translate Python, JavaScript, Rust and other languages into the same CAST.</li>
 </ul>
 <h2 id="new-since-090"><a class="header" href="#new-since-090">New since 0.9.0</a></h2>
-<p>At the pinned commit (main after v0.11.2); each item links to its page.</p>
+<p>Up to the pinned commit (v0.13.0); each item links to its page.</p>
 <ul>
 <li><strong>Imports and packages.</strong> <code>import a.b [as x] [{ f }]</code> loads <code>.crush</code> files at
 compile time, through <code>-L</code>, <code>CRUSH_PATH</code> and crush-pkg dependencies; <code>pub fn</code> is
-accepted, not enforced yet; a struct or trait name declared in two files is a
+enforced per package (since v0.12.0) and a dependency’s own dependencies resolve
+(v0.13.0); a struct or trait name declared in two files is a
 compile error. (<a href="#modules-packages-and-visibility">Modules</a>)</li>
 <li><strong><code>catch</code> catches run-time faults</strong>: division by zero, a bad index, a failing
 capability. (<a href="#what-catch-catches">Control Flow</a>)</li>
@@ -909,7 +909,7 @@ v0.9.0 is the first release to have them. (<a href="#getting-started">Getting St
 <li><code>@bash</code> blocks can read Crush variables again, by <code>$name</code>. (<a href="#bash">Polyglot</a>)</li>
 </ul>
 <h2 id="hello-crush-1"><a class="header" href="#hello-crush-1">Hello, Crush</a></h2>
-<div class="crush-block" data-crush="run" data-src="crush/README.md:73" data-expect="Hello, Crush!
+<div class="crush-block" data-crush="run" data-src="crush/README.md:74" data-expect="Hello, Crush!
 ">
 <pre><code class="language-crush">print("Hello, Crush!")
 </code></pre>
@@ -923,7 +923,7 @@ v0.9.0 is the first release to have them. (<a href="#getting-started">Getting St
 <pre><code class="language-sh">crush run hello.crush
 </code></pre>
 <h2 id="a-taste"><a class="header" href="#a-taste">A taste</a></h2>
-<div class="crush-block" data-crush="run" data-src="crush/README.md:91" data-expect="far: 25
+<div class="crush-block" data-crush="run" data-src="crush/README.md:92" data-expect="far: 25
 ">
 <pre><code class="language-crush">struct Point { x: Int, y: Int }
 impl Point {
@@ -969,7 +969,7 @@ enforced.</li>
 <tr><td>Closures and function values</td><td>works on the VM; AOT refuses them by name</td></tr>
 <tr><td>Structs, <code>impl</code>, <code>trait</code>, <code>@kind</code>, struct patterns</td><td>works on the VM; AOT refuses method calls by name</td></tr>
 <tr><td><code>spawn</code> / <code>yield</code> / <code>await</code>, <code>parallel_map</code></td><td>works on the VM</td></tr>
-<tr><td><code>import</code> (multi-file programs), crush-pkg packages</td><td>works, resolved at compile time; <code>pub</code> is accepted on <code>fn</code> and not enforced yet (<a href="#modules-packages-and-visibility">Modules</a>)</td></tr>
+<tr><td><code>import</code> (multi-file programs), crush-pkg packages</td><td>works, resolved at compile time; visibility is per package, a private function used from another package is the warning <code>W-VIS01</code> (<a href="#modules-packages-and-visibility">Modules</a>)</td></tr>
 <tr><td>Capabilities, <code>@capabilities</code>, the standard library</td><td>works; the standard library is on by default</td></tr>
 <tr><td>Polyglot: Python, JavaScript (declared <code>-&gt;</code> outputs), Bash</td><td>works (host authority by default); <code>@bash</code> reads the Crush variables it names as <code>$name</code></td></tr>
 <tr><td>Polyglot sandbox</td><td>opt-in build, verified on Linux with <code>bwrap</code></td></tr>
@@ -990,7 +990,7 @@ enforced.</li>
 <p class="crush-notebook-link"><a href="notebooks/crush/syntax.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16): every runnable block on this
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03): every runnable block on this
 page was compiled and run with that build.</p>
 </blockquote>
 <p>This chapter covers the lexical structure and grammar that the Crush parser
@@ -1456,7 +1456,7 @@ parse errors today (crush-ast CRUSH-zorro-24).</p>
 <p class="crush-notebook-link"><a href="notebooks/crush/types.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <p>Crush is dynamically typed at run time, with a <strong>static checker</strong> that catches
 obvious mismatches at compile time when you add type annotations. This chapter
@@ -1946,7 +1946,7 @@ compile error (<code>Cannot compare types string and int</code>). <code>1 == 1.0
 <p class="crush-notebook-link"><a href="notebooks/crush/variables.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <p>This chapter covers declaration, assignment, and the scoping rules the compiler
 enforces today.</p>
@@ -2217,7 +2217,7 @@ possible yet (crush-ast <strong>CRUSH-110</strong>).</p>
 
 <p>Crush’s operators are deliberately few.</p>
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <h2 id="arithmetic"><a class="header" href="#arithmetic">Arithmetic</a></h2>
 <div class="table-wrapper">
@@ -2456,7 +2456,7 @@ true
 <p class="crush-notebook-link"><a href="notebooks/crush/control_flow.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <p>Crush has <code>if</code>/<code>else</code>, <code>while</code>, <code>for</code>, <code>break</code>/<code>continue</code>, a <code>match</code> expression,
 and <code>try</code>/<code>catch</code>/<code>throw</code>. Conditions are type-checked and must be <code>Bool</code>.</p>
@@ -2772,7 +2772,7 @@ try {
 <p>An uncaught <code>throw</code> ends the program with <code>[runtime] uncaught error: &lt;value&gt;</code>.</p>
 <h3 id="what-catch-catches"><a class="header" href="#what-catch-catches">What <code>catch</code> catches</a></h3>
 <p><code>try</code>/<code>catch</code> handles values raised with <code>throw</code>, and, since crush-ast
-CRUSH-393 (on main after v0.11.2), also <strong>runtime faults</strong>: division by zero, an out-of-range index, a
+CRUSH-393 (v0.12.0 and later), also <strong>runtime faults</strong>: division by zero, an out-of-range index, a
 runtime type error, a failing host capability (a missing file for <code>fs.read</code>, a
 network timeout). The caught value is an error value that prints as
 <code>error(&lt;message&gt;)</code>:</p>
@@ -2825,7 +2825,7 @@ anything runs), <code>sys.exit</code>, an uncaught <code>throw</code>, and a pol
 <p class="crush-notebook-link"><a href="notebooks/crush/functions.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <p>This chapter covers defining and calling functions. Named functions are
 top-level declarations, and they are also <strong>values</strong>: you can store one in a
@@ -3041,7 +3041,7 @@ a top-level lambda can.</li>
 <p class="crush-notebook-link"><a href="notebooks/crush/closures.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16). New since the 0.3 line
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03). New since the 0.3 line
 (crush-ast CRUSH-251).</p>
 </blockquote>
 <p>Functions in Crush are values. A named function can be stored, passed and
@@ -3329,7 +3329,7 @@ backends refuse them by name rather than miscompiling them: <code>crush-aotc</co
 <p class="crush-notebook-link"><a href="notebooks/crush/structs.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16). New since the 0.3 line:
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03). New since the 0.3 line:
 <code>impl</code>, <code>trait</code>, <code>@kind</code> and struct patterns (crush-ast CRUSH-zorro-41/43, the
 COSM object model).</p>
 </blockquote>
@@ -3751,7 +3751,7 @@ the portable VM and the browser build). The AOT backends build sealed structs
 <p class="crush-notebook-link"><a href="notebooks/crush/modules.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16). Every behaviour on this
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03). Every behaviour on this
 page was run with that build. The programs live in the verified corpus,
 <a href="https://github.com/nixpt/crush-language-guide/tree/main/examples/verified/modules"><code>examples/verified/modules/</code></a>,
 each with the modules it imports in a <code>NAME.files/</code> directory beside it, and
@@ -3836,14 +3836,9 @@ no init code and there is no hidden init order. Write a function for a constant
 (<code>a top-level statement in imported module</code>). Exporting is not how modules work
 in Crush; see <a href="#visibility-and-pub">Visibility</a> for what decides what another file
 can call.</p>
-<p>Imports go at the <strong>top level</strong> of a file. One inside a function is refused
-(<code>`import` inside `fn f`: imports go at the top level of a file</code>).</p>
-<blockquote>
-<p><strong>Pitfall.</strong> An <code>import</code> inside <code>fn main() { … }</code> is accepted and works at this
-commit, although crush-ast’s import design says imports inside a function are
-refused. Don’t rely on it; put imports at the top of the file. The corpus program
-<code>modules/import-in-main-pitfall</code> records the current behaviour.</p>
-</blockquote>
+<p>Imports go at the <strong>top level</strong> of a file. One inside a function, <code>fn main</code>
+included, is refused (<code>`import` inside `fn main`: imports go at the top level of a file</code>; corpus <code>modules/import-in-main</code>). Up to v0.11 an import inside <code>fn main</code>
+was accepted; it is an error since v0.12.0.</p>
 <h2 id="where-modules-are-found"><a class="header" href="#where-modules-are-found">Where modules are found</a></h2>
 <p><code>import a.b</code> looks for <code>a/b.crush</code>, in this order; the first hit wins:</p>
 <ol>
@@ -3880,7 +3875,7 @@ a function of the module: a struct <strong>literal</strong> is recognised only i
 declares the struct, so <code>Rect { w: 1, h: 2 }</code> in the importer is
 <code>[compile] Undefined variable: Rect</code>.</p>
 <!-- check: compile -->
-<div class="crush-block" data-crush="none" data-src="crush/modules.md:152" data-why="a fragment: it compiles, but needs setup from the surrounding text to run">
+<div class="crush-block" data-crush="none" data-src="crush/modules.md:149" data-why="a fragment: it compiles, but needs setup from the surrounding text to run">
 <pre><code class="language-crush">// shapes.crush
 struct Rect { w: Int, h: Int }
 impl Rect {
@@ -3891,7 +3886,7 @@ fn rect(w, h) { return Rect { w: w, h: h } }
 </div>
 
 <!-- check: skip multi-file program: examples/verified/modules/struct-from-module -->
-<div class="crush-block" data-crush="none" data-src="crush/modules.md:162" data-why="not a standalone program: multi-file program: examples/verified/modules/struct-from-module">
+<div class="crush-block" data-crush="none" data-src="crush/modules.md:159" data-why="not a standalone program: multi-file program: examples/verified/modules/struct-from-module">
 <pre><code class="language-crush">import shapes
 let r = shapes.rect(2, 3)
 print(r)
@@ -3912,7 +3907,7 @@ print(r.area())
 in two files, whether two modules or a module and the file that imports it, is a
 compile error that names both files (crush-ast #527):</p>
 <!-- check: compile -->
-<div class="crush-block" data-crush="none" data-src="crush/modules.md:187" data-why="a fragment: it compiles, but needs setup from the surrounding text to run">
+<div class="crush-block" data-crush="none" data-src="crush/modules.md:184" data-why="a fragment: it compiles, but needs setup from the surrounding text to run">
 <pre><code class="language-crush">// plane.crush
 struct Point { x: Int, y: Int }
 fn origin() { return Point { x: 0, y: 0 } }
@@ -3920,7 +3915,7 @@ fn origin() { return Point { x: 0, y: 0 } }
 </div>
 
 <!-- check: compile -->
-<div class="crush-block" data-crush="none" data-src="crush/modules.md:194" data-why="a fragment: it compiles, but needs setup from the surrounding text to run">
+<div class="crush-block" data-crush="none" data-src="crush/modules.md:191" data-why="a fragment: it compiles, but needs setup from the surrounding text to run">
 <pre><code class="language-crush">// map.crush
 struct Point { lat: Float, lon: Float }
 fn here() { return Point { lat: 27.7, lon: 85.3 } }
@@ -3928,7 +3923,7 @@ fn here() { return Point { lat: 27.7, lon: 85.3 } }
 </div>
 
 <!-- check: skip multi-file program: examples/verified/modules/kind-clash -->
-<div class="crush-block" data-crush="none" data-src="crush/modules.md:201" data-why="not a standalone program: multi-file program: examples/verified/modules/kind-clash">
+<div class="crush-block" data-crush="none" data-src="crush/modules.md:198" data-why="not a standalone program: multi-file program: examples/verified/modules/kind-clash">
 <pre><code class="language-crush">import plane
 import map
 print(plane.origin())
@@ -3963,7 +3958,7 @@ directory of that entry. The entry’s own directory (<code>src/</code>) is sear
 package’s other files, as for any file. A package name wins over a file of the same
 name on the search path.</p>
 <!-- check: skip a crush-pkg package: needs its capsule.toml and the mathlib dependency -->
-<div class="crush-block" data-crush="none" data-src="crush/modules.md:243" data-why="not a standalone program: a crush-pkg package: needs its capsule.toml and the mathlib dependency">
+<div class="crush-block" data-crush="none" data-src="crush/modules.md:240" data-why="not a standalone program: a crush-pkg package: needs its capsule.toml and the mathlib dependency">
 <pre><code class="language-crush">// app/src/main.crush
 import mathlib { greet }      // ../mathlib/src/lib.crush
 import mathlib.extra          // ../mathlib/src/extra.crush
@@ -3988,24 +3983,56 @@ ok!
 </code></pre>
 <p>This was run by hand at the pinned commit (the corpus runs <code>crush-run</code> only), with
 <code>mathlib/src/lib.crush</code> as <code>crush-pkg new mathlib --lib</code> writes it
-(<code>fn greet(who) { return "hello, " + who }</code>), <code>mathlib/src/extra.crush</code> defining
+(<code>pub fn greet(who) { return "hello, " + who }</code>; the scaffold marks it <code>pub</code> since
+v0.12.0, see <a href="#visibility-and-pub">Visibility</a>), <code>mathlib/src/extra.crush</code> defining
 <code>twice</code>, and <code>app/src/util.crush</code> defining <code>shout</code>. Package names resolve only
 through <code>crush-pkg</code>: <code>crush-run run src/main.crush</code> in the same directory says
 <code>`import mathlib`: module not found</code>. An entry file with no <code>import</code> at all is
 built the older way, with the dependencies’ entry files pasted into one source.</p>
+<h3 id="dependencies-of-dependencies"><a class="header" href="#dependencies-of-dependencies">Dependencies of dependencies</a></h3>
+<p>Since v0.13.0 (crush-ast #613) <code>crush-pkg</code> follows each dependency’s own
+<code>[[dependencies]]</code> (path or git) recursively into one graph. With <code>app</code> depending on
+<code>mid</code> and <code>mid</code> depending on <code>base</code>, only <code>app/capsule.toml</code> needs the <code>mid</code> row:</p>
+<pre><code class="language-text">$ cd app &amp;&amp; crush-pkg run
+building app v0.1.0
+  resolved dep mid -&gt; /tmp/tp/app/../mid/src/lib.crush
+  resolved dep base -&gt; /tmp/tp/app/../mid/../base/src/lib.crush
+  compiled /tmp/tp/app/src/main.crush -&gt; 3 function(s), 47 byte(s)
+  deps: mid, base
+  wrote /tmp/tp/app/target/app.cvm1
+  wrote /tmp/tp/app/target/app.casm
+running app v0.1.0
+hello, app!
+hello, direct
+</code></pre>
+<p>(<code>mid/src/lib.crush</code> has <code>import base { greet }</code> and <code>pub fn shout(who) { return greet(who) + "!" }</code>;
+<code>app/src/main.crush</code> has <code>import mid { shout }</code> and <code>import base { greet }</code> and prints
+<code>shout("app")</code> and <code>greet("direct")</code>.) The graph is flat: <code>app</code> can import <code>base</code>
+directly, although it does not list it. Two cases are refused:</p>
+<pre><code class="language-text">crush-pkg[E-BUILDER]: dependency cycle detected: mid -&gt; base -&gt; mid
+crush-pkg[E-BUILDER]: dependency 'base' conflict: 'mid' requires path /tmp/tp/base but 'app' requires path /tmp/tp/base2
+</code></pre>
+<p>(a cycle, and the same dependency name required from two different sources, tags
+or revisions). Run by hand with <code>crush-pkg</code> built from v0.13.0; as with the rest of
+this section, the corpus cannot re-check it.</p>
 <h2 id="visibility-and-pub"><a class="header" href="#visibility-and-pub">Visibility and <code>pub</code></a></h2>
-<p><strong>Today every function of a module can be imported</strong>, by qualified call or by a
-selective import. Nothing is private.</p>
+<p>Visibility is <strong>per package</strong> (crush-ast #519, since v0.12.0). A <em>package</em> is a
+property of the file, not of how it was imported: the longest of these roots that
+contains the file’s real path.</p>
 <ul>
-<li>A leading <code>__</code> is a naming convention for “internal”. It hides the name from
-the “it defines: …” lists in error messages, and that is all it does:
-<code>geom.__unit()</code> and <code>import geom { __unit }</code> both work
-(corpus <code>modules/private-convention</code>).</li>
-<li><strong><code>pub fn</code></strong> (and <code>pub async fn</code>) is accepted and <strong>not enforced</strong>: the parser
-drops <code>pub</code>, so a function with <code>pub</code> and one without behave the same, in the
-file that declares them and from another file (crush-ast #518):</li>
+<li>the <strong>root package</strong>: the directory of the file you run, and everything under it;</li>
+<li>each <strong>crush-pkg package</strong> (a dependency’s own directory);</li>
+<li>each <strong><code>-L</code> / <code>CRUSH_PATH</code> directory</strong>: one package per directory.</li>
 </ul>
-<div class="crush-block" data-crush="run" data-src="crush/modules.md:288" data-expect="5
+<p>So <code>main.crush</code> and a sibling <code>util.crush</code> share a package, and a library found
+through <code>-L lib</code> is another one.</p>
+<ul>
+<li>Without <code>pub</code>, a function is visible to every file of <strong>its own package</strong>.</li>
+<li><code>pub fn</code> (and <code>pub async fn</code>) <strong>exports</strong> it to other packages.</li>
+<li>Inside one package <code>pub</code> changes nothing, so a function with <code>pub</code> and one without
+behave the same for a sibling file (corpus <code>modules/pub-fn</code>).</li>
+</ul>
+<div class="crush-block" data-crush="run" data-src="crush/modules.md:325" data-expect="5
 -1
 ">
 <pre><code class="language-crush">pub fn add(a, b) { return a + b }
@@ -4020,8 +4047,9 @@ print(sub(2, 3))
 -1
 </code></pre>
 <!-- check: skip multi-file program: examples/verified/modules/pub-fn -->
-<div class="crush-block" data-crush="none" data-src="crush/modules.md:302" data-why="not a standalone program: multi-file program: examples/verified/modules/pub-fn">
-<pre><code class="language-crush">// shapes.crush has `pub fn square(n)` and plain `fn cube(n)`
+<div class="crush-block" data-crush="none" data-src="crush/modules.md:339" data-why="not a standalone program: multi-file program: examples/verified/modules/pub-fn">
+<pre><code class="language-crush">// shapes.crush, next to this file, has `pub fn square(n)` and plain `fn cube(n)`:
+// the same package, so both are callable
 import shapes
 print(shapes.square(3))
 print(shapes.cube(2))
@@ -4031,37 +4059,66 @@ print(shapes.cube(2))
 <pre><code class="language-text">9
 8
 </code></pre>
-<ul>
-<li><strong><code>pub struct</code></strong> and <strong><code>pub trait</code></strong> do not parse yet. <code>pub</code> is not a keyword,
-so the compiler reads a variable named <code>pub</code> and refuses the program:</li>
-</ul>
-<!-- check: error -->
-<div class="crush-block" data-crush="fail" data-src="crush/modules.md:318" data-why="this example shows a compile error">
-<pre><code class="language-crush">pub struct P { x: Int }
-print(P { x: 1 })
+<h3 id="using-a-private-function-from-another-package"><a class="header" href="#using-a-private-function-from-another-package">Using a private function from another package</a></h3>
+<p>A use of a function that is not <code>pub</code>, from another package (<code>q.f(…)</code>, a reference
+<code>q.f</code>, <code>import q { f }</code>), is the <strong>warning <code>W-VIS01</code></strong>. It goes to stderr, and the
+program compiles and runs exactly as before (corpus <code>modules/pub-cross-package</code>: a
+library under <code>-L lib</code> with <code>pub fn square</code>, <code>pub fn use_cube</code> and a private
+<code>fn cube</code>, used from the program). The compiler prints:</p>
+<pre><code class="language-text">[warning] [W-VIS01] m1.crush:4: `cube` is not `pub` in lib/shapes/shapes.crush, so it is private to the library directory lib; this use (the call `shapes.cube(…)`) is in the root package
+  hint: add `pub` to `fn cube` in lib/shapes/shapes.crush if other packages may use it (this warning becomes an error before 1.0, #524)
+  lib/shapes/shapes.crush has a `pub`, so the names it does not mark are private to the library directory lib: cube, twice_square (`pub`: square, use_cube)
 </code></pre>
-</div>
-
-<pre><code class="language-text">[compile] Undefined variable: pub
-</code></pre>
-<p><code>pub trait Shape { … }</code> gives the same error. A field cannot be marked <code>pub</code>
-either: <code>struct P { pub x: Int }</code> is a parse error (<code>Expected `}` but found `x` </code>),
-because <code>pub</code> is read as a field name with no type. <code>struct P { pub: Int }</code> is legal
-and declares a field called <code>pub</code>.</p>
-<h3 id="what-is-planned"><a class="header" href="#what-is-planned">What is planned</a></h3>
-<p>This is <strong>planned work, not present behaviour</strong>. crush-ast’s visibility design
-(<code>docs/design/visibility-and-packages.md</code>) makes visibility per <strong>package</strong>:</p>
+<p>and the program’s stdout is still <code>9</code>, <code>8</code>, <code>8</code>. <code>crushc -C --deny-warnings</code> fails
+on <code>W-VIS01</code>; <code>crush-run</code> has no such flag, so its run goes on.</p>
+<p>Two more diagnostics:</p>
 <ul>
-<li>without <code>pub</code>, a function is visible to every file of its own package; <code>pub</code>
-exports it to other packages;</li>
-<li>the first step (crush-ast #519) records <code>pub</code>, accepts <code>pub struct</code> and
-<code>pub trait</code>, and makes a use of a non-<code>pub</code> function from another package a
-<strong>warning</strong>, <code>W-VIS01</code>; a module with no <code>pub</code> anywhere stays all-public then;</li>
-<li>the warning becomes an <strong>error</strong> before the 1.0 feature freeze of 2026-12-31
-(crush-ast #524).</li>
+<li><strong><code>N-VIS01</code></strong>, a note: a module with <strong>no <code>pub</code> anywhere</strong> stays all-public (the
+legacy rule, so old libraries keep working) and gets one note when another package
+uses it (corpus <code>modules/pub-legacy</code>). As soon as the module marks one function
+<code>pub</code>, the others are private.</li>
+<li><strong><code>W-VIS02</code></strong>: <code>pub fn __x</code>. The <code>__</code> prefix says “internal”, <code>pub</code> says
+“exported”, so it is flagged. A leading <code>__</code> is otherwise only a naming
+convention: it hides the name from the “it defines: …” lists in error messages
+(corpus <code>modules/private-convention</code>).</li>
 </ul>
-<p>So: mark the functions other packages should call with <code>pub</code> now. It costs
-nothing today, and it is what the warning will check.</p>
+<h3 id="pub-struct-pub-trait-and-what-pub-does-not-cover"><a class="header" href="#pub-struct-pub-trait-and-what-pub-does-not-cover"><code>pub struct</code>, <code>pub trait</code>, and what <code>pub</code> does not cover</a></h3>
+<p><code>pub struct</code> and <code>pub trait</code> parse and run (they were <code>Undefined variable: pub</code>
+before v0.12.0; corpus <code>modules/pub-struct</code>, <code>modules/pub-trait</code>). <code>pub</code> is still a
+contextual word, not a keyword: it means something only in front of <code>fn</code>,
+<code>async fn</code>, <code>struct</code> and <code>trait</code>.</p>
+<ul>
+<li><strong>Only functions are checked.</strong> Kind (<code>struct</code> / <code>trait</code>) names stay one global
+namespace and are not visibility-checked yet (crush-ast #523).</li>
+<li><strong>Fields</strong> cannot be marked <code>pub</code>: <code>struct P { pub x: Int }</code> is a parse error
+(<code>Expected `}` but found `x` </code>), because <code>pub</code> is read as a field name with no
+type. <code>struct P { pub: Int }</code> is legal and declares a field called <code>pub</code>. Member
+visibility is crush-ast #525; fields are writable from anywhere.</li>
+</ul>
+<h3 id="the-stage-2-gate-for-library-authors"><a class="header" href="#the-stage-2-gate-for-library-authors">The stage-2 gate for library authors</a></h3>
+<p>If you publish a library, check that it has no hidden reliance on the legacy rule:</p>
+<ul>
+<li>
+<p><code>crushc --list-exports FILE|DIR</code> lists each module’s <code>pub</code> and private names,
+or <code>legacy: no pub, everything public</code>:</p>
+<pre><code class="language-text">lib/legacy/legacy.crush: legacy: no pub, everything public
+  public: area
+lib/shapes/shapes.crush: pub
+  pub: square, use_cube
+  private: cube, twice_square
+</code></pre>
+</li>
+<li>
+<p><code>crushc -C --deny-legacy-visibility [-L DIR] FILE</code> turns <code>W-VIS01</code> into an
+error and a used legacy module into <code>E-VIS01</code> (exit 1); with <code>--list-exports</code> it
+fails on every importable legacy module. <code>crush-pkg build --deny-legacy-visibility</code>
+does both for a package. <code>crush-pkg new --lib</code> scaffolds a <code>pub fn greet</code>, so a new
+library passes it.</p>
+</li>
+</ul>
+<p>Before 1.0 (feature freeze 2026-12-31) the legacy rule is to end and <code>W-VIS01</code> to
+become an error (crush-ast #524; both are still warnings and notes at v0.13.0). Mark
+every function other packages should call with <code>pub</code> now.</p>
 <h2 id="remote-imports-and-other-forms"><a class="header" href="#remote-imports-and-other-forms">Remote imports and other forms</a></h2>
 <p><code>import @http "…"</code>, <code>import @git "…"</code>, <code>import @file "…"</code> and <code>use @mcp "…"</code> are
 compile errors: they are not supported yet. <code>use @lang python "math"</code> is a
@@ -4073,7 +4130,7 @@ for each form with its current result.</p>
 <p class="crush-notebook-link"><a href="notebooks/crush/concurrency.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16). New since the 0.3 line
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03). New since the 0.3 line
 (crush-ast #161, #174/#177, #175, CRUSH-251 step 5).</p>
 </blockquote>
 <p>Crush has two kinds of concurrency:</p>
@@ -4259,7 +4316,7 @@ instead of dropping it: <code>`spawn` (green tasks) isn't supported on the Rust 
 <p class="crush-notebook-link"><a href="notebooks/crush/capabilities.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <p>Crush programs can’t touch the outside world directly. Every interaction with the
 host — printing, reading a file, making an HTTP request, spawning a process,
@@ -4565,7 +4622,7 @@ tcp.close(s)
 </div>
 
 <!-- check: output -->
-<pre><code class="language-text">caught: error(tcp.recv: tcp.recv: timed out after 100 ms)
+<pre><code class="language-text">caught: error(tcp.recv: timed out after 100 ms)
 late
 true
 </code></pre>
@@ -4704,7 +4761,7 @@ lowers to — crush-ast <strong>CRUSH-110</strong>). Use the replacements above
 <p class="crush-notebook-link"><a href="notebooks/crush/polyglot.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16), with Python 3.14, Node 26 and
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03), with Python 3.14, Node 26 and
 bash 5.3 on the host.</p>
 </blockquote>
 <p>A Crush program can embed code from other languages with <code>@language { ... }</code>
@@ -5168,7 +5225,7 @@ is not limited, and only <code>python</code>, <code>javascript</code> and <code>
 <p class="crush-notebook-link"><a href="notebooks/crush/stdlib.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <p>Crush’s “standard library” is a set of <strong>capabilities</strong> — dotted functions such
 as <code>str.split</code> and <code>math.sqrt</code> — that the host registers. It is <em>not</em> a module
@@ -5188,9 +5245,10 @@ before it runs, with <code>stdlib (default; --no-stdlib): str.to_upper</code>.</
 library; <code>--stdlib</code> is then an error.</li>
 </ul>
 <p>Arguments are positional and the arity is checked (<code>[runtime] str.replace takes 3 arg(s), got 2</code>). Note that some predicates return <code>1</code>/<code>0</code> rather than
-<code>true</code>/<code>false</code> (for example <code>str.starts_with</code>, <code>str.ends_with</code>, <code>regex.test</code>,
-<code>collections.includes</code>), while <code>str.contains</code> returns a <code>Bool</code>, so compare with
-<code>== 1</code> rather than assuming a <code>Bool</code>.</p>
+<code>true</code>/<code>false</code> (for example <code>regex.test</code> and <code>collections.includes</code>), while the
+<code>str.contains</code>, <code>str.starts_with</code> and <code>str.ends_with</code> predicates return a <code>Bool</code>
+(<code>starts_with</code> / <code>ends_with</code> returned <code>1</code>/<code>0</code> before v0.12.0). Test a predicate’s
+result as a condition rather than comparing it with <code>== 1</code> or <code>== true</code>.</p>
 <h2 id="strings--str"><a class="header" href="#strings--str">Strings — <code>str.*</code></a></h2>
 <div class="table-wrapper">
 <table>
@@ -5202,7 +5260,7 @@ library; <code>--stdlib</code> is then an error.</li>
 <tr><td><code>str.join(array, delim)</code></td><td>string</td></tr>
 <tr><td><code>str.trim(s)</code>, <code>str.trim_start(s)</code>, <code>str.trim_end(s)</code></td><td>string</td></tr>
 <tr><td><code>str.replace(s, old, new)</code></td><td>string</td></tr>
-<tr><td><code>str.contains(s, sub)</code>, <code>str.starts_with(s, p)</code>, <code>str.ends_with(s, p)</code></td><td>truthy</td></tr>
+<tr><td><code>str.contains(s, sub)</code>, <code>str.starts_with(s, p)</code>, <code>str.ends_with(s, p)</code></td><td><code>Bool</code></td></tr>
 <tr><td><code>str.to_upper(s)</code>, <code>str.to_lower(s)</code></td><td>string</td></tr>
 <tr><td><code>str.pad_left(s, width, fill)</code>, <code>str.pad_right(s, width, fill)</code></td><td>string</td></tr>
 <tr><td><code>str.repeat(s, n)</code></td><td>string</td></tr>
@@ -5214,7 +5272,7 @@ library; <code>--stdlib</code> is then an error.</li>
 </table>
 </div>
 <p><code>str.concat(...)</code> and <code>str.len(s)</code> are always available, even with <code>--no-stdlib</code>.</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:49" data-expect="[a, b, c]
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:50" data-expect="[a, b, c]
 a-b
 [x]
 hello crush
@@ -5254,7 +5312,7 @@ el
 <code>math.pi()</code>. Results are <code>Float</code>. <code>math.random()</code>, <code>math.random_int(lo, hi)</code>
 (requires <code>lo &lt; hi</code>) and <code>math.seed(n)</code> use a deterministic built-in generator
 (crush-ast CRUSH-116), so seeded runs are reproducible.</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:84" data-expect="4.0
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:85" data-expect="4.0
 1024.0
 -2.0
 4.0
@@ -5279,7 +5337,7 @@ print(math.max(2.5, 1))
 <p><code>conv.to_int</code>, <code>conv.to_float</code>, <code>conv.to_str</code>, <code>conv.to_bool</code>,
 <code>conv.parse_int(text, radix)</code>, <code>conv.parse_float</code>, <code>conv.type_of</code>, plus the
 always-on <code>conv.chr</code> / <code>conv.ord</code>.</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:107" data-expect="43
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:108" data-expect="43
 3
 255
 5
@@ -5307,7 +5365,7 @@ float
 <p><code>collections.len</code>, <code>reverse</code>, <code>includes</code>, <code>flatten</code>, <code>chunk(array, n)</code>, <code>zip</code>,
 <code>unique</code>, <code>all</code>, <code>any</code>, <code>find</code>, <code>sort_by(array, key)</code>, <code>pluck(array, key)</code>,
 and for objects: <code>keys</code>, <code>values</code>, <code>entries</code>, <code>merge</code>.</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:132" data-expect="[ada, grace]
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:133" data-expect="[ada, grace]
 [3, 5]
 [ada, grace, linus]
 [3, 2, 1]
@@ -5335,7 +5393,7 @@ print(collections.unique([1, 1, 2, 2, 3]))
 <p>Objects keep their keys in <strong>insertion order</strong>: <code>collections.keys(obj)</code>,
 <code>collections.values(obj)</code>, <code>collections.entries(obj)</code>, <code>for k in obj</code> and printing
 all walk the keys in the order they were first set (not sorted):</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:156" data-expect="b
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:157" data-expect="b
 a
 [[b, 2], [a, 1]]
 ">
@@ -5355,7 +5413,7 @@ a
 <h2 id="json--json"><a class="header" href="#json--json">JSON — <code>json.*</code></a></h2>
 <p><code>json.parse(text)</code> → object/array/scalar; <code>json.stringify(value)</code>;
 <code>json.stringify_pretty(value)</code>.</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:176" data-expect="Ada
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:177" data-expect="Ada
 4
 {&quot;x&quot;:1}
 ">
@@ -5374,7 +5432,7 @@ print(json.stringify({"x": 1}))
 <h2 id="paths--path"><a class="header" href="#paths--path">Paths — <code>path.*</code></a></h2>
 <p><code>path.join(a, b)</code>, <code>dirname</code>, <code>basename</code>, <code>extension</code>, <code>stem</code>, <code>is_absolute</code>,
 <code>normalize</code> — pure string manipulation, no filesystem access.</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:195" data-expect="a/b.txt
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:196" data-expect="a/b.txt
 /x/y
 z.txt
 z.tar
@@ -5399,7 +5457,7 @@ a/c
 <p><strong>The pattern comes first</strong>, then the text: <code>regex.test(pattern, text)</code>,
 <code>regex.find_all(pattern, text)</code>, <code>regex.replace(pattern, text, replacement)</code>,
 <code>regex.split(pattern, text)</code>.</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:218" data-expect="[1, 22]
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:219" data-expect="[1, 22]
 a#b#
 [a, b, c]
 ">
@@ -5417,7 +5475,7 @@ a#b#
 <p><code>regex.match(pattern, s)</code> returns the whole match followed by the groups. (It used
 to be a parse error, because <code>match</code> is a keyword; since crush-ast CRUSH-394 a
 keyword is accepted as a name after a dot.)</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:235" data-expect="[abc123, abc, 123]
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:236" data-expect="[abc123, abc, 123]
 ">
 <pre><code class="language-crush">print(regex.match("([a-z]+)([0-9]+)", "abc123"))
 </code></pre>
@@ -5433,7 +5491,7 @@ keyword is accepted as a name after a dot.)</p>
 <code>is_ok</code>, <code>unwrap</code> — results are plain <code>{ok, value}</code> objects), <code>text.sort</code>,
 <code>text.uniq</code>, <code>time.format</code>, <code>time.parse</code>, <code>env.os</code>, <code>env.arch</code>, and the <code>system.*</code>
 helpers implemented in Crush itself (<code>crates/crush-lang-sdk/sbl/</code>).</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:253" data-expect="5
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:254" data-expect="5
 {ok: true, value: 5}
 false
 Hello World!
@@ -5469,7 +5527,7 @@ name on the command line (<code>crush run prog.crush a b</code> → <code>[a, b]
 <p class="crush-notebook-link"><a href="notebooks/crush/annotations.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <p>An annotation is an <code>@name</code> form written before a declaration (or at the top of
 a file). Three kinds exist:</p>
@@ -5617,7 +5675,7 @@ print(route("refund please"))
 <p class="crush-notebook-link"><a href="notebooks/crush/diagnostics.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <p>This page is about how the tools <em>report</em> a problem; the language’s own
 <code>try</code>/<code>catch</code>/<code>throw</code> is in <a href="#errors-try--catch--throw">Control Flow</a>.
@@ -5685,7 +5743,7 @@ separate, and the <code>[steps=…]</code> summary is on standard error as ever.
 <p class="crush-notebook-link"><a href="notebooks/crush/debugging.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <p><code>crush debug FILE</code> (the same program as <code>crush-debug FILE</code>) runs a program under a
 debugger: breakpoints by source line, single-stepping, watchpoints on a variable, and
@@ -5781,7 +5839,7 @@ breakpoint produces:</p>
 <h1 id="windows-the-ui-api"><a class="header" href="#windows-the-ui-api">Windows: the <code>ui.*</code> API</a></h1>
 <blockquote>
 <p>Verified against crush-ast <code>bad81048</code> (v0.9.0, 2026-10-31) <strong>up to the window</strong> (the
-page’s checked blocks also pass at <code>7f3fef31</code>): the
+page’s checked blocks also pass at <code>dc0d0278</code>): the
 refusal, the error without a display and the API below were checked against the
 release binaries and crush-ast’s source. The guide’s checker has no desktop session,
 so it has not opened a window; crush-ast says the same of its own desktop backend
@@ -5884,7 +5942,7 @@ million) because a window is long-lived, and the time spent waiting in <code>ui.
 <h1 id="engines-aot-and-walkers"><a class="header" href="#engines-aot-and-walkers">Engines, AOT and Walkers</a></h1>
 <blockquote>
 <p>Verified against crush-ast <code>bad81048</code> (v0.9.0, 2026-10-31), with rustc 1.96, gcc, Python
-3.14 and Node 26 on the host. The page’s checked blocks also pass at <code>7f3fef31</code>;
+3.14 and Node 26 on the host. The page’s checked blocks also pass at <code>dc0d0278</code>;
 the AOT and walker transcripts were not re-run there.</p>
 </blockquote>
 <p>One Crush program can run on several engines. crush-ast’s rule for them is
@@ -6028,7 +6086,7 @@ sum of squares: 30
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="examples"><a class="header" href="#examples">Examples</a></h1>
 <p>Runnable Crush programs. Every program and every output block on these pages is
-executed against crush-ast <code>7f3fef31</code> by <code>scripts/check-examples.py</code>, so what you
+executed against crush-ast <code>dc0d0278</code> by <code>scripts/check-examples.py</code>, so what you
 read is what happens. Pages also record where a
 language feature is <em>not yet implemented</em>, with the crush-ast ticket.</p>
 <div class="table-wrapper">
@@ -6318,7 +6376,7 @@ exhausted quota still ends the program — see
 <p class="crush-notebook-link"><a href="notebooks/examples/concurrency-structs.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <p>A struct is declared once (on one line), built with a literal, and given methods
 in an <code>impl</code> block. Structs are passed by reference.</p>
@@ -6405,7 +6463,7 @@ finished: 2
 <p class="crush-notebook-link"><a href="notebooks/examples/lambdas.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <h2 id="the-pipeline-operator"><a class="header" href="#the-pipeline-operator">The pipeline operator</a></h2>
 <p><code>x |&gt; f</code> calls <code>f(x)</code>; <code>x |&gt; f(y)</code> calls <code>f(x, y)</code>. Chains read left to right and
@@ -6504,7 +6562,7 @@ print(parallel_map([1, 2, 3], triple))
 <p class="crush-notebook-link"><a href="notebooks/examples/imports.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <p>Crush has one import that loads Crush code, <code>import a.b</code>, resolved <strong>at compile
 time</strong> from <code>.crush</code> files (crush-ast CRUSH-110), and a few other forms. This page
@@ -6715,7 +6773,7 @@ toolchain.</p>
 <p>Run it with <code>crush run --polyglot poly.crush</code> (needs <code>python3</code>, <code>node</code> and <code>bash</code>
 on <code>PATH</code>; <code>crush doctor</code> checks).</p>
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <!-- check: flags --polyglot -->
 <div class="crush-block" data-crush="host" data-src="examples/async-dom.md:14" data-why="uses `@bash` blocks (polyglot), which the in-browser runtime does not provide">
@@ -6885,7 +6943,7 @@ produce it from other languages, and an AI agent can write it directly (see
  an agent's JSON ──────┘
 </code></pre>
 <p>This page is the schema reference. It is derived from <code>crates/crush-cast/src/lib.rs</code>
-in crush-ast (verified against <code>7f3fef31</code>, 2026-11-16); the examples are accepted by <code>crush_cast::validate_json</code>,
+in crush-ast (verified against <code>dc0d0278</code>, 2026-11-16); the examples are accepted by <code>crush_cast::validate_json</code>,
 compiled and run by this guide’s checker.</p>
 <h2 id="document-structure"><a class="header" href="#document-structure">Document structure</a></h2>
 <pre><code class="language-json">{
@@ -7172,7 +7230,7 @@ when the call is a statement and the capability returns a value).</li>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="ai-native-cast"><a class="header" href="#ai-native-cast">AI-Native CAST</a></h1>
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <h2 id="the-doctrine"><a class="header" href="#the-doctrine">The doctrine</a></h2>
 <p>CAST is JSON. An agent that knows the <a href="#cast--the-crush-ast">schema</a> can emit a complete
@@ -7583,7 +7641,7 @@ function called <code>main</code>.</p>
 <p>Every instruction has two spellings: the <strong>JSON name</strong> used in the CASM IR
 (<code>"op": "push_int"</code>) and the <strong>CVM1 mnemonic</strong> used in the text assembly and the
 binary (<code>PUSH</code>). The tables below give both, the operand, and the stack effect.
-Behaviour was checked against crush-ast <code>7f3fef31</code> (main, 2026-11-16); the examples at the
+Behaviour was checked against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03); the examples at the
 end of each section are run by this guide’s checker.</p>
 <h2 id="reading-stack-effects"><a class="header" href="#reading-stack-effects">Reading stack effects</a></h2>
 <p><code>a b → c</code> means: pop <code>b</code> (the <strong>top</strong>), pop <code>a</code>, push <code>c</code>. The rightmost value is
@@ -7612,7 +7670,7 @@ section</a> lists exactly which IR ops reach the VM.</p>
 <tr><td><code>pop</code></td><td><code>POP</code></td><td>—</td><td><code>a →</code></td><td></td></tr>
 <tr><td><code>dup</code></td><td><code>DUP</code></td><td>—</td><td><code>a → a a</code></td><td></td></tr>
 <tr><td><code>swap</code></td><td><code>SWAP</code></td><td>—</td><td><code>a b → b a</code></td><td></td></tr>
-<tr><td><code>rot</code></td><td><code>ROT</code></td><td>—</td><td><code>a b c → b a c</code></td><td>as observed on <code>7f3fef31</code>; <strong>not</strong> Forth’s <code>ROT</code></td></tr>
+<tr><td><code>rot</code></td><td><code>ROT</code></td><td>—</td><td><code>a b c → b a c</code></td><td>as observed on <code>dc0d0278</code>; <strong>not</strong> Forth’s <code>ROT</code></td></tr>
 <tr><td><code>pick</code></td><td><code>PICK n</code></td><td><code>n</code></td><td><code>… → … v</code></td><td>copy the item <code>n</code> below the top (<code>PICK 2</code> copies the third)</td></tr>
 <tr><td><code>roll</code></td><td><code>ROLL n</code></td><td><code>n</code></td><td><code>… → … v</code></td><td><em>move</em> the item <code>n</code> below the top to the top</td></tr>
 <tr><td>—</td><td><code>NOP</code></td><td>—</td><td>—</td><td>text/binary only</td></tr>
@@ -7973,7 +8031,7 @@ program. It handles exactly these IR operations:</p>
 </div>
 <p>(crush-ast keeps this classification exhaustive in its
 <code>crush-lang-sdk/tests/casm_lowering_completeness.rs</code>; the spot checks below were
-run against <code>7f3fef31</code>.) A bit shift lowers and runs:</p>
+run against <code>dc0d0278</code>.) A bit shift lowers and runs:</p>
 <!-- check: casm-json -->
 <!-- check: output -->
 <pre><code class="language-json">{
@@ -8377,7 +8435,7 @@ and let the compiler produce CASM — see the doctrine there.</li>
 <p>Every program here is CASM <strong>text assembly</strong> — the form you can write by hand and run
 with <code>crush-run run FILE.cvms --cap io.print</code> (<code>.cvms</code> since crush-ast v0.10.0; a
 <code>.casm</code> file of text still runs, with a note to rename it) — and every one is executed by this
-guide’s checker against crush-ast <code>7f3fef31</code>, with the output shown. The JSON IR is
+guide’s checker against crush-ast <code>dc0d0278</code>, with the output shown. The JSON IR is
 covered in <a href="#program-structure">Program Structure</a> and
 <a href="#serialization-formats">Serialization</a>. Opcode details are in the
 <a href="#instruction-set-reference">Instruction Reference</a>.</p>
@@ -8804,7 +8862,7 @@ Python, JavaScript and Bash blocks). See <a href="#engines-aot-and-walkers">Engi
 <p class="crush-notebook-link"><a href="notebooks/appendix/quick_reference.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="#chapters-as-notebooks">how to run it</a>)</span></p>
 
 <p>Cheat sheets for the toolchain, the Crush language and CASM. Every code block that
-can run is run by the guide’s checker against crush-ast <code>7f3fef31</code>. Details live in
+can run is run by the guide’s checker against crush-ast <code>dc0d0278</code>. Details live in
 the chapters linked from each heading.</p>
 <h2 id="command-line-getting-started"><a class="header" href="#command-line-getting-started">Command line (<a href="#getting-started">Getting Started</a>)</a></h2>
 <div class="table-wrapper">
@@ -9097,7 +9155,7 @@ every capability it calls.</p>
 the language is small, the standard library is a set of host capabilities, and several
 features in its design (remote imports, an executing AI layer) are not implemented yet.
 The comparisons below are about what is real today (verified against crush-ast
-<code>7f3fef31</code>).</p>
+<code>dc0d0278</code>).</p>
 <h2 id="what-crush-is-for"><a class="header" href="#what-crush-is-for">What Crush is for</a></h2>
 <ul>
 <li><strong>Running untrusted or semi-trusted scripts with explicit authority.</strong> A program can
@@ -9111,7 +9169,7 @@ subprocesses, so they are gated by <code>--polyglot</code> and carry the host’
 unless you use the opt-in sandbox lane. See <a href="#polyglot-programming">Polyglot</a>.</li>
 </ul>
 <p>It is <strong>not</strong> a general-purpose replacement for Python or JavaScript: there is no
-package ecosystem to speak of, no enforced visibility between modules yet, and a small
+package ecosystem to speak of, only warning-level visibility between packages (<code>pub</code>, see Modules), and a small
 standard library.</p>
 <h2 id="crush-vs-python"><a class="header" href="#crush-vs-python">Crush vs Python</a></h2>
 <div class="table-wrapper">
@@ -9215,8 +9273,8 @@ rather than as source text.</li>
 <p>❌ <strong>Look elsewhere when:</strong></p>
 <ul>
 <li>You need a mature ecosystem, libraries or tooling — use Python or JavaScript.</li>
-<li>You need enforced module boundaries today (<code>pub</code> is accepted but not enforced
-yet; see <a href="#modules-packages-and-visibility">Modules</a>).</li>
+<li>You need enforced module boundaries today (<code>pub</code> is per package and, until 1.0, a violation is only a warning;
+see <a href="#modules-packages-and-visibility">Modules</a>).</li>
 <li>You need hardened isolation of <em>foreign-language</em> code: polyglot blocks run as host
 processes unless you build the optional bubblewrap sandbox lane, which is Linux-only.</li>
 </ul>

@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-1e90dcd6.js";
+            window.path_to_searchindex_js = "searchindex-f7be1452.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-1f29af52.js"></script>
@@ -188,7 +188,7 @@ one behaviour per program, each stored next to the exact output it produces. It 
 the evidence behind the chapters: every claim about the language was first
 observed by running one of these programs.</p>
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (the commit in the repository’s
+<p>Verified against crush-ast <code>dc0d0278</code> (the commit in the repository’s
 <code>CRUSH_AST_COMMIT</code> file). 150 programs.</p>
 </blockquote>
 <div class="table-wrapper">
@@ -246,7 +246,6 @@ changes and the corpus fails, which is the signal to update the guide.</p>
 </thead>
 <tbody>
 <tr><td><code>polyglot/header-comment-pitfall</code>: <code>//</code> on a block header → <code>Undefined variable</code></td><td><a href="https://github.com/nixpt/crush-ast/issues/266">#266</a></td></tr>
-<tr><td><code>modules/import-in-main-pitfall</code>: an <code>import</code> inside <code>fn main</code> is accepted (inside any other function it is refused)</td><td><a href="https://github.com/nixpt/crush-ast/issues/535">crush-ast#535</a></td></tr>
 </tbody>
 </table>
 </div>

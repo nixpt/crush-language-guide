@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-1e90dcd6.js";
+            window.path_to_searchindex_js = "../searchindex-f7be1452.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-1f29af52.js"></script>
@@ -188,7 +188,7 @@
 the language is small, the standard library is a set of host capabilities, and several
 features in its design (remote imports, an executing AI layer) are not implemented yet.
 The comparisons below are about what is real today (verified against crush-ast
-<code>7f3fef31</code>).</p>
+<code>dc0d0278</code>).</p>
 <h2 id="what-crush-is-for"><a class="header" href="#what-crush-is-for">What Crush is for</a></h2>
 <ul>
 <li><strong>Running untrusted or semi-trusted scripts with explicit authority.</strong> A program can
@@ -202,7 +202,7 @@ subprocesses, so they are gated by <code>--polyglot</code> and carry the host’
 unless you use the opt-in sandbox lane. See <a href="../crush/polyglot.html">Polyglot</a>.</li>
 </ul>
 <p>It is <strong>not</strong> a general-purpose replacement for Python or JavaScript: there is no
-package ecosystem to speak of, no enforced visibility between modules yet, and a small
+package ecosystem to speak of, only warning-level visibility between packages (<code>pub</code>, see Modules), and a small
 standard library.</p>
 <h2 id="crush-vs-python"><a class="header" href="#crush-vs-python">Crush vs Python</a></h2>
 <div class="table-wrapper">
@@ -306,8 +306,8 @@ rather than as source text.</li>
 <p>❌ <strong>Look elsewhere when:</strong></p>
 <ul>
 <li>You need a mature ecosystem, libraries or tooling — use Python or JavaScript.</li>
-<li>You need enforced module boundaries today (<code>pub</code> is accepted but not enforced
-yet; see <a href="../crush/modules.html">Modules</a>).</li>
+<li>You need enforced module boundaries today (<code>pub</code> is per package and, until 1.0, a violation is only a warning;
+see <a href="../crush/modules.html">Modules</a>).</li>
 <li>You need hardened isolation of <em>foreign-language</em> code: polyglot blocks run as host
 processes unless you build the optional bubblewrap sandbox lane, which is Linux-only.</li>
 </ul>

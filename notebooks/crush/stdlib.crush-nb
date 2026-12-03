@@ -18,7 +18,7 @@
    "kind": {
     "type": "markdown"
    },
-   "source": "# Standard Library\n\n> Verified against crush-ast `7f3fef31` (main, 2026-11-16).\n\nCrush's \"standard library\" is a set of **capabilities** — dotted functions such\nas `str.split` and `math.sqrt` — that the host registers. It is *not* a module\nsystem: there is no `import std.io`, and `import` does not load anything yet\n(crush-ast **CRUSH-110**). You call these functions by their full dotted name.\n\n## Turning it on\n\nIt is **on by default** (crush-ast CRUSH-113): the `stdlib` Cargo feature of\n`crush-lang-sdk` is a default feature, and `crush-run`/`crush run` register the\nlibrary without a flag, because these capabilities confer no authority. They are\npure computation and do no I/O; for files, network, time and processes see\n[Capability System](https://docs.crushlang.org/crush/capabilities.html).\n\n- `--stdlib` is still accepted, for compatibility, and changes nothing.\n- `--no-stdlib` leaves the library out. A program that uses it is then refused\n  before it runs, with `stdlib (default; --no-stdlib): str.to_upper`.\n- A build with `default-features = false` (an embedder can choose that) has no\n  library; `--stdlib` is then an error.\n\nArguments are positional and the arity is checked (`[runtime] str.replace takes 3\narg(s), got 2`). Note that some predicates return `1`/`0` rather than\n`true`/`false` (for example `str.starts_with`, `str.ends_with`, `regex.test`,\n`collections.includes`), while `str.contains` returns a `Bool`, so compare with\n`== 1` rather than assuming a `Bool`.\n\n## Strings — `str.*`\n\n| Function | Result |\n|---|---|\n| `str.split(s, delim)` | array of parts |\n| `str.join(array, delim)` | string |\n| `str.trim(s)`, `str.trim_start(s)`, `str.trim_end(s)` | string |\n| `str.replace(s, old, new)` | string |\n| `str.contains(s, sub)`, `str.starts_with(s, p)`, `str.ends_with(s, p)` | truthy |\n| `str.to_upper(s)`, `str.to_lower(s)` | string |\n| `str.pad_left(s, width, fill)`, `str.pad_right(s, width, fill)` | string |\n| `str.repeat(s, n)` | string |\n| `str.substring(s, start, end)` | string (`end` exclusive) |\n| `str.char_at(s, i)`, `str.index_of(s, sub)` | one-char string / index |\n| `str.format(template, value)` | the first `{}` replaced by `value` (exactly two arguments) |\n| `str.format(template, args)` | `{}` placeholders filled from `args` |\n\n`str.concat(...)` and `str.len(s)` are always available, even with `--no-stdlib`.\n",
+   "source": "# Standard Library\n\n> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).\n\nCrush's \"standard library\" is a set of **capabilities** — dotted functions such\nas `str.split` and `math.sqrt` — that the host registers. It is *not* a module\nsystem: there is no `import std.io`, and `import` does not load anything yet\n(crush-ast **CRUSH-110**). You call these functions by their full dotted name.\n\n## Turning it on\n\nIt is **on by default** (crush-ast CRUSH-113): the `stdlib` Cargo feature of\n`crush-lang-sdk` is a default feature, and `crush-run`/`crush run` register the\nlibrary without a flag, because these capabilities confer no authority. They are\npure computation and do no I/O; for files, network, time and processes see\n[Capability System](https://docs.crushlang.org/crush/capabilities.html).\n\n- `--stdlib` is still accepted, for compatibility, and changes nothing.\n- `--no-stdlib` leaves the library out. A program that uses it is then refused\n  before it runs, with `stdlib (default; --no-stdlib): str.to_upper`.\n- A build with `default-features = false` (an embedder can choose that) has no\n  library; `--stdlib` is then an error.\n\nArguments are positional and the arity is checked (`[runtime] str.replace takes 3\narg(s), got 2`). Note that some predicates return `1`/`0` rather than\n`true`/`false` (for example `regex.test` and `collections.includes`), while the\n`str.contains`, `str.starts_with` and `str.ends_with` predicates return a `Bool`\n(`starts_with` / `ends_with` returned `1`/`0` before v0.12.0). Test a predicate's\nresult as a condition rather than comparing it with `== 1` or `== true`.\n\n## Strings — `str.*`\n\n| Function | Result |\n|---|---|\n| `str.split(s, delim)` | array of parts |\n| `str.join(array, delim)` | string |\n| `str.trim(s)`, `str.trim_start(s)`, `str.trim_end(s)` | string |\n| `str.replace(s, old, new)` | string |\n| `str.contains(s, sub)`, `str.starts_with(s, p)`, `str.ends_with(s, p)` | `Bool` |\n| `str.to_upper(s)`, `str.to_lower(s)` | string |\n| `str.pad_left(s, width, fill)`, `str.pad_right(s, width, fill)` | string |\n| `str.repeat(s, n)` | string |\n| `str.substring(s, start, end)` | string (`end` exclusive) |\n| `str.char_at(s, i)`, `str.index_of(s, sub)` | one-char string / index |\n| `str.format(template, value)` | the first `{}` replaced by `value` (exactly two arguments) |\n| `str.format(template, args)` | `{}` placeholders filled from `args` |\n\n`str.concat(...)` and `str.len(s)` are always available, even with `--no-stdlib`.\n",
    "state": {
     "status": "done"
    },
@@ -41,7 +41,7 @@
     ],
     "extra": {
      "guide": {
-      "src": "crush/stdlib.md:49",
+      "src": "crush/stdlib.md:50",
       "browser": "run",
       "expect_output": "[a, b, c]\na-b\n[x]\nhello crush\nABC\n007\nababab\nel\n2\n"
      }
@@ -77,7 +77,7 @@
     ],
     "extra": {
      "guide": {
-      "src": "crush/stdlib.md:84",
+      "src": "crush/stdlib.md:85",
       "browser": "run",
       "expect_output": "4.0\n1024.0\n-2.0\n4.0\n2.5\n"
      }
@@ -113,7 +113,7 @@
     ],
     "extra": {
      "guide": {
-      "src": "crush/stdlib.md:107",
+      "src": "crush/stdlib.md:108",
       "browser": "run",
       "expect_output": "43\n3\n255\n5\n2.0\nfloat\n"
      }
@@ -149,7 +149,7 @@
     ],
     "extra": {
      "guide": {
-      "src": "crush/stdlib.md:132",
+      "src": "crush/stdlib.md:133",
       "browser": "run",
       "expect_output": "[ada, grace]\n[3, 5]\n[ada, grace, linus]\n[3, 2, 1]\n[[1, 2], [3, 4]]\n[1, 2, 3]\n"
      }
@@ -185,7 +185,7 @@
     ],
     "extra": {
      "guide": {
-      "src": "crush/stdlib.md:156",
+      "src": "crush/stdlib.md:157",
       "browser": "run",
       "expect_output": "b\na\n[[b, 2], [a, 1]]\n"
      }
@@ -221,7 +221,7 @@
     ],
     "extra": {
      "guide": {
-      "src": "crush/stdlib.md:176",
+      "src": "crush/stdlib.md:177",
       "browser": "run",
       "expect_output": "Ada\n4\n{\"x\":1}\n"
      }
@@ -257,7 +257,7 @@
     ],
     "extra": {
      "guide": {
-      "src": "crush/stdlib.md:195",
+      "src": "crush/stdlib.md:196",
       "browser": "run",
       "expect_output": "a/b.txt\n/x/y\nz.txt\nz.tar\na/c\n"
      }
@@ -293,7 +293,7 @@
     ],
     "extra": {
      "guide": {
-      "src": "crush/stdlib.md:218",
+      "src": "crush/stdlib.md:219",
       "browser": "run",
       "expect_output": "[1, 22]\na#b#\n[a, b, c]\n"
      }
@@ -329,7 +329,7 @@
     ],
     "extra": {
      "guide": {
-      "src": "crush/stdlib.md:235",
+      "src": "crush/stdlib.md:236",
       "browser": "run",
       "expect_output": "[abc123, abc, 123]\n"
      }
@@ -365,7 +365,7 @@
     ],
     "extra": {
      "guide": {
-      "src": "crush/stdlib.md:253",
+      "src": "crush/stdlib.md:254",
       "browser": "run",
       "expect_output": "5\n{ok: true, value: 5}\nfalse\nHello World!\n"
      }

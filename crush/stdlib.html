@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-1e90dcd6.js";
+            window.path_to_searchindex_js = "../searchindex-f7be1452.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-1f29af52.js"></script>
@@ -185,7 +185,7 @@
 <p class="crush-notebook-link"><a href="../notebooks/crush/stdlib.crush-nb" download="">Open as a notebook</a> <span>(<code>.crush-nb</code>, <a href="../notebooks.html">how to run it</a>)</span></p>
 
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16).</p>
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03).</p>
 </blockquote>
 <p>Crush’s “standard library” is a set of <strong>capabilities</strong> — dotted functions such
 as <code>str.split</code> and <code>math.sqrt</code> — that the host registers. It is <em>not</em> a module
@@ -205,9 +205,10 @@ before it runs, with <code>stdlib (default; --no-stdlib): str.to_upper</code>.</
 library; <code>--stdlib</code> is then an error.</li>
 </ul>
 <p>Arguments are positional and the arity is checked (<code>[runtime] str.replace takes 3 arg(s), got 2</code>). Note that some predicates return <code>1</code>/<code>0</code> rather than
-<code>true</code>/<code>false</code> (for example <code>str.starts_with</code>, <code>str.ends_with</code>, <code>regex.test</code>,
-<code>collections.includes</code>), while <code>str.contains</code> returns a <code>Bool</code>, so compare with
-<code>== 1</code> rather than assuming a <code>Bool</code>.</p>
+<code>true</code>/<code>false</code> (for example <code>regex.test</code> and <code>collections.includes</code>), while the
+<code>str.contains</code>, <code>str.starts_with</code> and <code>str.ends_with</code> predicates return a <code>Bool</code>
+(<code>starts_with</code> / <code>ends_with</code> returned <code>1</code>/<code>0</code> before v0.12.0). Test a predicate’s
+result as a condition rather than comparing it with <code>== 1</code> or <code>== true</code>.</p>
 <h2 id="strings--str"><a class="header" href="#strings--str">Strings — <code>str.*</code></a></h2>
 <div class="table-wrapper">
 <table>
@@ -219,7 +220,7 @@ library; <code>--stdlib</code> is then an error.</li>
 <tr><td><code>str.join(array, delim)</code></td><td>string</td></tr>
 <tr><td><code>str.trim(s)</code>, <code>str.trim_start(s)</code>, <code>str.trim_end(s)</code></td><td>string</td></tr>
 <tr><td><code>str.replace(s, old, new)</code></td><td>string</td></tr>
-<tr><td><code>str.contains(s, sub)</code>, <code>str.starts_with(s, p)</code>, <code>str.ends_with(s, p)</code></td><td>truthy</td></tr>
+<tr><td><code>str.contains(s, sub)</code>, <code>str.starts_with(s, p)</code>, <code>str.ends_with(s, p)</code></td><td><code>Bool</code></td></tr>
 <tr><td><code>str.to_upper(s)</code>, <code>str.to_lower(s)</code></td><td>string</td></tr>
 <tr><td><code>str.pad_left(s, width, fill)</code>, <code>str.pad_right(s, width, fill)</code></td><td>string</td></tr>
 <tr><td><code>str.repeat(s, n)</code></td><td>string</td></tr>
@@ -231,7 +232,7 @@ library; <code>--stdlib</code> is then an error.</li>
 </table>
 </div>
 <p><code>str.concat(...)</code> and <code>str.len(s)</code> are always available, even with <code>--no-stdlib</code>.</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:49" data-expect="[a, b, c]
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:50" data-expect="[a, b, c]
 a-b
 [x]
 hello crush
@@ -271,7 +272,7 @@ el
 <code>math.pi()</code>. Results are <code>Float</code>. <code>math.random()</code>, <code>math.random_int(lo, hi)</code>
 (requires <code>lo &lt; hi</code>) and <code>math.seed(n)</code> use a deterministic built-in generator
 (crush-ast CRUSH-116), so seeded runs are reproducible.</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:84" data-expect="4.0
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:85" data-expect="4.0
 1024.0
 -2.0
 4.0
@@ -296,7 +297,7 @@ print(math.max(2.5, 1))
 <p><code>conv.to_int</code>, <code>conv.to_float</code>, <code>conv.to_str</code>, <code>conv.to_bool</code>,
 <code>conv.parse_int(text, radix)</code>, <code>conv.parse_float</code>, <code>conv.type_of</code>, plus the
 always-on <code>conv.chr</code> / <code>conv.ord</code>.</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:107" data-expect="43
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:108" data-expect="43
 3
 255
 5
@@ -324,7 +325,7 @@ float
 <p><code>collections.len</code>, <code>reverse</code>, <code>includes</code>, <code>flatten</code>, <code>chunk(array, n)</code>, <code>zip</code>,
 <code>unique</code>, <code>all</code>, <code>any</code>, <code>find</code>, <code>sort_by(array, key)</code>, <code>pluck(array, key)</code>,
 and for objects: <code>keys</code>, <code>values</code>, <code>entries</code>, <code>merge</code>.</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:132" data-expect="[ada, grace]
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:133" data-expect="[ada, grace]
 [3, 5]
 [ada, grace, linus]
 [3, 2, 1]
@@ -352,7 +353,7 @@ print(collections.unique([1, 1, 2, 2, 3]))
 <p>Objects keep their keys in <strong>insertion order</strong>: <code>collections.keys(obj)</code>,
 <code>collections.values(obj)</code>, <code>collections.entries(obj)</code>, <code>for k in obj</code> and printing
 all walk the keys in the order they were first set (not sorted):</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:156" data-expect="b
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:157" data-expect="b
 a
 [[b, 2], [a, 1]]
 ">
@@ -372,7 +373,7 @@ a
 <h2 id="json--json"><a class="header" href="#json--json">JSON — <code>json.*</code></a></h2>
 <p><code>json.parse(text)</code> → object/array/scalar; <code>json.stringify(value)</code>;
 <code>json.stringify_pretty(value)</code>.</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:176" data-expect="Ada
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:177" data-expect="Ada
 4
 {&quot;x&quot;:1}
 ">
@@ -391,7 +392,7 @@ print(json.stringify({"x": 1}))
 <h2 id="paths--path"><a class="header" href="#paths--path">Paths — <code>path.*</code></a></h2>
 <p><code>path.join(a, b)</code>, <code>dirname</code>, <code>basename</code>, <code>extension</code>, <code>stem</code>, <code>is_absolute</code>,
 <code>normalize</code> — pure string manipulation, no filesystem access.</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:195" data-expect="a/b.txt
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:196" data-expect="a/b.txt
 /x/y
 z.txt
 z.tar
@@ -416,7 +417,7 @@ a/c
 <p><strong>The pattern comes first</strong>, then the text: <code>regex.test(pattern, text)</code>,
 <code>regex.find_all(pattern, text)</code>, <code>regex.replace(pattern, text, replacement)</code>,
 <code>regex.split(pattern, text)</code>.</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:218" data-expect="[1, 22]
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:219" data-expect="[1, 22]
 a#b#
 [a, b, c]
 ">
@@ -434,7 +435,7 @@ a#b#
 <p><code>regex.match(pattern, s)</code> returns the whole match followed by the groups. (It used
 to be a parse error, because <code>match</code> is a keyword; since crush-ast CRUSH-394 a
 keyword is accepted as a name after a dot.)</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:235" data-expect="[abc123, abc, 123]
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:236" data-expect="[abc123, abc, 123]
 ">
 <pre><code class="language-crush">print(regex.match("([a-z]+)([0-9]+)", "abc123"))
 </code></pre>
@@ -450,7 +451,7 @@ keyword is accepted as a name after a dot.)</p>
 <code>is_ok</code>, <code>unwrap</code> — results are plain <code>{ok, value}</code> objects), <code>text.sort</code>,
 <code>text.uniq</code>, <code>time.format</code>, <code>time.parse</code>, <code>env.os</code>, <code>env.arch</code>, and the <code>system.*</code>
 helpers implemented in Crush itself (<code>crates/crush-lang-sdk/sbl/</code>).</p>
-<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:253" data-expect="5
+<div class="crush-block" data-crush="run" data-src="crush/stdlib.md:254" data-expect="5
 {ok: true, value: 5}
 false
 Hello World!

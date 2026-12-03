@@ -18,7 +18,7 @@
    "kind": {
     "type": "markdown"
    },
-   "source": "# Control Flow\n\n> Verified against crush-ast `7f3fef31` (main, 2026-11-16).\n\nCrush has `if`/`else`, `while`, `for`, `break`/`continue`, a `match` expression,\nand `try`/`catch`/`throw`. Conditions are type-checked and must be `Bool`.\n\n## If\n",
+   "source": "# Control Flow\n\n> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).\n\nCrush has `if`/`else`, `while`, `for`, `break`/`continue`, a `match` expression,\nand `try`/`catch`/`throw`. Conditions are type-checked and must be `Bool`.\n\n## If\n",
    "state": {
     "status": "done"
    },
@@ -510,7 +510,7 @@
    "kind": {
     "type": "markdown"
    },
-   "source": "An uncaught `throw` ends the program with `[runtime] uncaught error: <value>`.\n\n### What `catch` catches\n\n`try`/`catch` handles values raised with `throw`, and, since crush-ast\nCRUSH-393 (on main after v0.11.2), also **runtime faults**: division by zero, an out-of-range index, a\nruntime type error, a failing host capability (a missing file for `fs.read`, a\nnetwork timeout). The caught value is an error value that prints as\n`error(<message>)`:\n",
+   "source": "An uncaught `throw` ends the program with `[runtime] uncaught error: <value>`.\n\n### What `catch` catches\n\n`try`/`catch` handles values raised with `throw`, and, since crush-ast\nCRUSH-393 (v0.12.0 and later), also **runtime faults**: division by zero, an out-of-range index, a\nruntime type error, a failing host capability (a missing file for `fs.read`, a\nnetwork timeout). The caught value is an error value that prints as\n`error(<message>)`:\n",
    "state": {
     "status": "done"
    },

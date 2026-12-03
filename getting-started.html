@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-1e90dcd6.js";
+            window.path_to_searchindex_js = "searchindex-f7be1452.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-1f29af52.js"></script>
@@ -187,7 +187,7 @@
 <p>Crush is alpha software. This page gets you from a clean machine to a running
 program, and then shows how to embed the VM in a Rust application.</p>
 <blockquote>
-<p>Verified against crush-ast <code>7f3fef31</code> (main, 2026-11-16), built from source as the
+<p>Verified against crush-ast <code>v0.13.0</code> (<code>dc0d0278</code>, 2026-12-03), built from source as the
 guide’s CI does. That commit is newer than the latest release, <strong>v0.11.2</strong>
 (2026-11-07): a few things on these pages (catching run-time faults, <code>a.pop()</code>,
 calling any expression, the struct-name clash error, <code>--max-wall-ms</code>, the
@@ -386,7 +386,7 @@ fn main() -&gt; anyhow::Result&lt;()&gt; {
     assert_eq!(result.output, "hello, cvm1\n");
     Ok(())
 }</code></pre>
-<p>Both snippets are compiled and run against crush-ast <code>7f3fef31</code> by
+<p>Both snippets are compiled and run against crush-ast <code>dc0d0278</code> by
 <code>scripts/check-examples.py --crush-ast</code>. <code>Runtime::new()</code> registers only the
 built-in primitives (<code>io.print</code>, <code>io.read</code>, …); to expose more — the standard
 library, filesystem, polyglot — build a <code>HostCaps</code> with <code>HostCapsBuilder</code> and pass
