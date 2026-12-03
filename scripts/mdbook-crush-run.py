@@ -43,7 +43,7 @@ _spec = importlib.util.spec_from_file_location("check_examples", ROOT / "scripts
 checker = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(checker)
 
-# What crush-web (crush-ast 7f3fef31, src/play/pkg) handles itself: crush_vm::run's
+# What crush-web (crush-ast v0.13.0 (dc0d0278), src/play/pkg) handles itself: crush_vm::run's
 # built-in capabilities plus the whole standard library (str.*, math.*, conv.*,
 # collections.*, json.*, ...: on by default since CRUSH-113), sys.args/sys.exit,
 # and io.read (the page asks the reader for each line).
@@ -105,11 +105,12 @@ def lang_bodies(code, lang):
     return bodies
 # Host flags whose capabilities the browser can grant a run too: the clock (from
 # JavaScript's Date) and the environment (empty in a browser, as under `env -i`).
-# The filesystem grant (an empty in-memory directory of the run's own) is off: in
-# the crush-web build of the pinned commit, granting `fs` panics before anything
-# runs (`RuntimeError: unreachable`: the in-memory filesystem reads the wall clock
-# with SystemTime::now, which wasm32-unknown-unknown does not have). Put
-# "--fs": "fs" back when crush-ast fixes it, and check-browser.mjs will confirm.
+# The filesystem grant (an empty in-memory directory of the run's own) is still off
+# in the book. crush-ast fixed the wasm crash it used to cause (v0.12.0, #534: MemFs
+# takes the browser's Date.now() as its clock), so "--fs": "fs" can go back here;
+# that makes every `--fs` block runnable, so the page labels, the worker's grants
+# and check-corpus-browser.py's expectations change with it. Follow-up, not part of
+# the re-pin; check-browser.mjs will tell what changes.
 BROWSER_FLAGS = {"--time": "time", "--env": "env"}
 # Namespaces each browser grant covers, as its crush-run flag does.
 GRANT_NAMESPACES = {"time": {"time"}, "env": {"env"}, "fs": {"fs", "file", "text"}}

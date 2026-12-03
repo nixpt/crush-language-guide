@@ -3,11 +3,10 @@
 Generated files. Do not edit by hand.
 
 `crush_web_bg.wasm` and `crush_web.js` are the browser build of the `crush-web`
-crate, **built locally** with `scripts/build-play-pkg` (there is no crush-ast
-release of this commit):
+crate, **built locally** with `scripts/build-play-pkg` from the crush-ast `v0.13.0` tag:
 
 - source: [nixpt/crush-ast](https://github.com/nixpt/crush-ast) commit
-  `7f3fef31ba7df65bb085cde8144c1a1abadec9fe` (main, 2026-11-16, after `v0.11.2`), the
+  `dc0d027836befbba1caa6322bb3f6a7d04998a6f` (`v0.13.0`, 2026-12-03), the
   same commit the guide's examples are verified against (`CRUSH_AST_COMMIT`).
 - features: the defaults (`stdlib`, `panic-hook`) plus **`polyglot-javascript`**
   and **`polyglot-python`**, so a granted `@javascript` / `@python` block gets
@@ -18,18 +17,17 @@ release of this commit):
 - toolchain: rustc 1.100.0 for `wasm32-unknown-unknown` with crush-web's own release
   profile (`opt-level = "s"`, LTO, one codegen unit), then `wasm-bindgen 0.2.126
   --target web --remove-name-section`, local paths remapped. No `wasm-opt` pass.
-- size: `crush_web_bg.wasm` is **6,899,558 bytes (2,204,761 gzipped)**.
+- size: `crush_web_bg.wasm` is **6,932,513 bytes (2,216,815 gzipped)**.
 - sha256 (the `.wasm` hash depends on the checkout path, see the script):
-  - `crush_web_bg.wasm` `278e9c1b746446f6d6f194a63ef1bb649dbae3f883410b6d21d35a5348928812`
+  - `crush_web_bg.wasm` `3624cbb61e27facb688a8ce1409ab6c364f88d04e567923fe3f9860931e2a1b6`
   - `crush_web.js` `3f4c724d6ff16488d12b9ee2416fe4eb2164ed534eed2dd0817d3776bbcbd3be`
     (byte-identical to the previous build's glue)
 
-> **Known bug at this commit.** Granting this build the in-memory filesystem
-> (`fs`) panics before the program runs (`RuntimeError: unreachable`): crush-ast's
-> in-memory filesystem (CRUSH-240, since v0.11.0) reads the wall clock with
-> `SystemTime::now`, which `wasm32-unknown-unknown` does not provide. The book
-> therefore does not grant `fs` (`BROWSER_FLAGS` in `scripts/mdbook-crush-run.py`),
-> and `--fs` examples are labelled as needing the host.
+> **`fs` in the browser.** At `v0.12.0` granting the in-memory filesystem (`fs`)
+> panicked before the program ran (`SystemTime::now` on `wasm32-unknown-unknown`).
+> crush-ast #534 fixed that in `v0.13.0`. The book still does **not** grant `fs`
+> (`BROWSER_FLAGS` in `scripts/mdbook-crush-run.py`) and `--fs` examples are still
+> labelled as needing the host; enabling it is a separate follow-up.
 
 The book serves its own copy: the page fetches these files and hands them to the
 worker in its sandboxed iframe, which has no network of its own.

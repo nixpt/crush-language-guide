@@ -73,8 +73,7 @@ def grants(flags, code):
         out.add("time")
     if "--env" in flags:
         out.add("env")
-    # --fs is not granted: crush-web at the pinned commit panics when given the
-    # in-memory filesystem (see BROWSER_FLAGS in scripts/mdbook-crush-run.py).
+    # --fs is not granted by the book (see BROWSER_FLAGS in scripts/mdbook-crush-run.py).
     langs = set(POLYGLOT.findall(code))
     if "--polyglot" in flags and langs and langs <= set(BROWSER_LANGS):
         out |= {BROWSER_LANGS[lang] for lang in langs}
