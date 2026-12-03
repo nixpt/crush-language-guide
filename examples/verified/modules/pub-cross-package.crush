@@ -1,0 +1,9 @@
+// Visibility is per package (crush-ast #519). The files under -L lib are another
+// package than this program. shapes.crush marks square and use_cube `pub`; cube
+// is not `pub`, so calling it from here is the warning W-VIS01 on stderr. The
+// program still runs and its output is unchanged. `crushc -C --deny-warnings -L lib`
+// on this file turns the warning into a failure.
+import shapes.shapes
+print(shapes.square(3))
+print(shapes.use_cube(2))
+print(shapes.cube(2))

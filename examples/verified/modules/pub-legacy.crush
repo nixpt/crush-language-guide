@@ -1,0 +1,6 @@
+// A module with no `pub` anywhere is the legacy case: all its functions stay
+// public (crush-ast #519), with one N-VIS01 note on stderr when another package
+// uses it. Once the module marks one function `pub`, the rest are private to its
+// package (see pub-cross-package).
+import legacy.legacy
+print(legacy.area(2, 3))

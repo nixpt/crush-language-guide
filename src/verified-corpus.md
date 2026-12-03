@@ -6,7 +6,7 @@ one behaviour per program, each stored next to the exact output it produces. It 
 the evidence behind the chapters: every claim about the language was first
 observed by running one of these programs.
 
-> Verified against crush-ast `7f3fef31` (the commit in the repository's
+> Verified against crush-ast `dc0d0278` (the commit in the repository's
 > `CRUSH_AST_COMMIT` file). 150 programs.
 
 | Area | Programs | Covers |
@@ -51,7 +51,6 @@ changes and the corpus fails, which is the signal to update the guide.
 | Pitfall | Issue |
 |---|---|
 | `polyglot/header-comment-pitfall`: `//` on a block header → `Undefined variable` | [#266](https://github.com/nixpt/crush-ast/issues/266) |
-| `modules/import-in-main-pitfall`: an `import` inside `fn main` is accepted (inside any other function it is refused) | [crush-ast#535](https://github.com/nixpt/crush-ast/issues/535) |
 
 ## Running it
 

@@ -1,5 +1,4 @@
-// `pub` before `struct` does not parse yet: `pub` is not a keyword, so this is
-// read as the name `pub` followed by a struct declaration (crush-ast #518;
-// accepting it is planned with #519).
+// `pub struct` parses and runs (since crush-ast v0.12.0, #519: it used to fail
+// with `Undefined variable: pub`). `pub` is recorded; it changes nothing at run time.
 pub struct P { x: Int }
 print(P { x: 1 })

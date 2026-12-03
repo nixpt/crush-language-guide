@@ -1,6 +1,6 @@
 # Modules, Packages and Visibility
 
-> Verified against crush-ast `7f3fef31` (main, 2026-11-16). Every behaviour on this
+> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03). Every behaviour on this
 > page was run with that build. The programs live in the verified corpus,
 > [`examples/verified/modules/`](https://github.com/nixpt/crush-language-guide/tree/main/examples/verified/modules),
 > each with the modules it imports in a `NAME.files/` directory beside it, and
@@ -88,13 +88,10 @@ no init code and there is no hidden init order. Write a function for a constant
 in Crush; see [Visibility](#visibility-and-pub) for what decides what another file
 can call.
 
-Imports go at the **top level** of a file. One inside a function is refused
-(`` `import` inside `fn f`: imports go at the top level of a file ``).
-
-> **Pitfall.** An `import` inside `fn main() { … }` is accepted and works at this
-> commit, although crush-ast's import design says imports inside a function are
-> refused. Don't rely on it; put imports at the top of the file. The corpus program
-> `modules/import-in-main-pitfall` records the current behaviour.
+Imports go at the **top level** of a file. One inside a function, `fn main`
+included, is refused (`` `import` inside `fn main`: imports go at the top level of a
+file ``; corpus `modules/import-in-main`). Up to v0.11 an import inside `fn main`
+was accepted; it is an error since v0.12.0.
 
 ## Where modules are found
 
@@ -266,24 +263,64 @@ ok!
 
 This was run by hand at the pinned commit (the corpus runs `crush-run` only), with
 `mathlib/src/lib.crush` as `crush-pkg new mathlib --lib` writes it
-(`fn greet(who) { return "hello, " + who }`), `mathlib/src/extra.crush` defining
+(`pub fn greet(who) { return "hello, " + who }`; the scaffold marks it `pub` since
+v0.12.0, see [Visibility](#visibility-and-pub)), `mathlib/src/extra.crush` defining
 `twice`, and `app/src/util.crush` defining `shout`. Package names resolve only
 through `crush-pkg`: `crush-run run src/main.crush` in the same directory says
 `` `import mathlib`: module not found ``. An entry file with no `import` at all is
 built the older way, with the dependencies' entry files pasted into one source.
 
+### Dependencies of dependencies
+
+Since v0.13.0 (crush-ast #613) `crush-pkg` follows each dependency's own
+`[[dependencies]]` (path or git) recursively into one graph. With `app` depending on
+`mid` and `mid` depending on `base`, only `app/capsule.toml` needs the `mid` row:
+
+```text
+$ cd app && crush-pkg run
+building app v0.1.0
+  resolved dep mid -> /tmp/tp/app/../mid/src/lib.crush
+  resolved dep base -> /tmp/tp/app/../mid/../base/src/lib.crush
+  compiled /tmp/tp/app/src/main.crush -> 3 function(s), 47 byte(s)
+  deps: mid, base
+  wrote /tmp/tp/app/target/app.cvm1
+  wrote /tmp/tp/app/target/app.casm
+running app v0.1.0
+hello, app!
+hello, direct
+```
+
+(`mid/src/lib.crush` has `import base { greet }` and `pub fn shout(who) { return greet(who) + "!" }`;
+`app/src/main.crush` has `import mid { shout }` and `import base { greet }` and prints
+`shout("app")` and `greet("direct")`.) The graph is flat: `app` can import `base`
+directly, although it does not list it. Two cases are refused:
+
+```text
+crush-pkg[E-BUILDER]: dependency cycle detected: mid -> base -> mid
+crush-pkg[E-BUILDER]: dependency 'base' conflict: 'mid' requires path /tmp/tp/base but 'app' requires path /tmp/tp/base2
+```
+
+(a cycle, and the same dependency name required from two different sources, tags
+or revisions). Run by hand with `crush-pkg` built from v0.13.0; as with the rest of
+this section, the corpus cannot re-check it.
+
 ## Visibility and `pub`
 
-**Today every function of a module can be imported**, by qualified call or by a
-selective import. Nothing is private.
+Visibility is **per package** (crush-ast #519, since v0.12.0). A *package* is a
+property of the file, not of how it was imported: the longest of these roots that
+contains the file's real path.
 
-- A leading `__` is a naming convention for "internal". It hides the name from
-  the "it defines: …" lists in error messages, and that is all it does:
-  `geom.__unit()` and `import geom { __unit }` both work
-  (corpus `modules/private-convention`).
-- **`pub fn`** (and `pub async fn`) is accepted and **not enforced**: the parser
-  drops `pub`, so a function with `pub` and one without behave the same, in the
-  file that declares them and from another file (crush-ast #518):
+- the **root package**: the directory of the file you run, and everything under it;
+- each **crush-pkg package** (a dependency's own directory);
+- each **`-L` / `CRUSH_PATH` directory**: one package per directory.
+
+So `main.crush` and a sibling `util.crush` share a package, and a library found
+through `-L lib` is another one.
+
+- Without `pub`, a function is visible to every file of **its own package**.
+- `pub fn` (and `pub async fn`) **exports** it to other packages.
+- Inside one package `pub` changes nothing, so a function with `pub` and one without
+  behave the same for a sibling file (corpus `modules/pub-fn`).
 
 ```crush
 pub fn add(a, b) { return a + b }
@@ -300,7 +337,8 @@ print(sub(2, 3))
 
 <!-- check: skip multi-file program: examples/verified/modules/pub-fn -->
 ```crush
-// shapes.crush has `pub fn square(n)` and plain `fn cube(n)`
+// shapes.crush, next to this file, has `pub fn square(n)` and plain `fn cube(n)`:
+// the same package, so both are callable
 import shapes
 print(shapes.square(3))
 print(shapes.cube(2))
@@ -311,39 +349,72 @@ print(shapes.cube(2))
 8
 ```
 
-- **`pub struct`** and **`pub trait`** do not parse yet. `pub` is not a keyword,
-  so the compiler reads a variable named `pub` and refuses the program:
+### Using a private function from another package
 
-<!-- check: error -->
-```crush
-pub struct P { x: Int }
-print(P { x: 1 })
-```
+A use of a function that is not `pub`, from another package (`q.f(…)`, a reference
+`q.f`, `import q { f }`), is the **warning `W-VIS01`**. It goes to stderr, and the
+program compiles and runs exactly as before (corpus `modules/pub-cross-package`: a
+library under `-L lib` with `pub fn square`, `pub fn use_cube` and a private
+`fn cube`, used from the program). The compiler prints:
 
 ```text
-[compile] Undefined variable: pub
+[warning] [W-VIS01] m1.crush:4: `cube` is not `pub` in lib/shapes/shapes.crush, so it is private to the library directory lib; this use (the call `shapes.cube(…)`) is in the root package
+  hint: add `pub` to `fn cube` in lib/shapes/shapes.crush if other packages may use it (this warning becomes an error before 1.0, #524)
+  lib/shapes/shapes.crush has a `pub`, so the names it does not mark are private to the library directory lib: cube, twice_square (`pub`: square, use_cube)
 ```
 
-  `pub trait Shape { … }` gives the same error. A field cannot be marked `pub`
-  either: `struct P { pub x: Int }` is a parse error (``Expected `}` but found `x` ``),
-  because `pub` is read as a field name with no type. `struct P { pub: Int }` is legal
-  and declares a field called `pub`.
+and the program's stdout is still `9`, `8`, `8`. `crushc -C --deny-warnings` fails
+on `W-VIS01`; `crush-run` has no such flag, so its run goes on.
 
-### What is planned
+Two more diagnostics:
 
-This is **planned work, not present behaviour**. crush-ast's visibility design
-(`docs/design/visibility-and-packages.md`) makes visibility per **package**:
+- **`N-VIS01`**, a note: a module with **no `pub` anywhere** stays all-public (the
+  legacy rule, so old libraries keep working) and gets one note when another package
+  uses it (corpus `modules/pub-legacy`). As soon as the module marks one function
+  `pub`, the others are private.
+- **`W-VIS02`**: `pub fn __x`. The `__` prefix says "internal", `pub` says
+  "exported", so it is flagged. A leading `__` is otherwise only a naming
+  convention: it hides the name from the "it defines: …" lists in error messages
+  (corpus `modules/private-convention`).
 
-- without `pub`, a function is visible to every file of its own package; `pub`
-  exports it to other packages;
-- the first step (crush-ast #519) records `pub`, accepts `pub struct` and
-  `pub trait`, and makes a use of a non-`pub` function from another package a
-  **warning**, `W-VIS01`; a module with no `pub` anywhere stays all-public then;
-- the warning becomes an **error** before the 1.0 feature freeze of 2026-12-31
-  (crush-ast #524).
+### `pub struct`, `pub trait`, and what `pub` does not cover
 
-So: mark the functions other packages should call with `pub` now. It costs
-nothing today, and it is what the warning will check.
+`pub struct` and `pub trait` parse and run (they were `Undefined variable: pub`
+before v0.12.0; corpus `modules/pub-struct`, `modules/pub-trait`). `pub` is still a
+contextual word, not a keyword: it means something only in front of `fn`,
+`async fn`, `struct` and `trait`.
+
+- **Only functions are checked.** Kind (`struct` / `trait`) names stay one global
+  namespace and are not visibility-checked yet (crush-ast #523).
+- **Fields** cannot be marked `pub`: `struct P { pub x: Int }` is a parse error
+  (``Expected `}` but found `x` ``), because `pub` is read as a field name with no
+  type. `struct P { pub: Int }` is legal and declares a field called `pub`. Member
+  visibility is crush-ast #525; fields are writable from anywhere.
+
+### The stage-2 gate for library authors
+
+If you publish a library, check that it has no hidden reliance on the legacy rule:
+
+- `crushc --list-exports FILE|DIR` lists each module's `pub` and private names,
+  or `legacy: no pub, everything public`:
+
+  ```text
+  lib/legacy/legacy.crush: legacy: no pub, everything public
+    public: area
+  lib/shapes/shapes.crush: pub
+    pub: square, use_cube
+    private: cube, twice_square
+  ```
+
+- `crushc -C --deny-legacy-visibility [-L DIR] FILE` turns `W-VIS01` into an
+  error and a used legacy module into `E-VIS01` (exit 1); with `--list-exports` it
+  fails on every importable legacy module. `crush-pkg build --deny-legacy-visibility`
+  does both for a package. `crush-pkg new --lib` scaffolds a `pub fn greet`, so a new
+  library passes it.
+
+Before 1.0 (feature freeze 2026-12-31) the legacy rule is to end and `W-VIS01` to
+become an error (crush-ast #524; both are still warnings and notes at v0.13.0). Mark
+every function other packages should call with `pub` now.
 
 ## Remote imports and other forms
 
