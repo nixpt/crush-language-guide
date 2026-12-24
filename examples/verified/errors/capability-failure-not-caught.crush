@@ -1,5 +1,5 @@
 // A granted capability that fails is fatal, even inside try (crush-ast #464,
-// 0.15): check first, e.g. with fs.exists. "after" is never printed.
+// 0.13): check first, e.g. with fs.exists. "after" is never printed.
 try {
   print(fs.read("missing.txt"))
 } catch e {
