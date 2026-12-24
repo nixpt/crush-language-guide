@@ -127,11 +127,38 @@ positive
 |---|---|---|
 | Integer | `42`, `-7`, `0x2A`, `0b101` | hex (`0x`/`0X`, any digit case) and binary (`0b`) literals, 0.9.0; `0o17` and `1_000` do not lex, and `0x` with no digits is `Invalid number literal` |
 | Float | `3.14`, `0.5`, `1.5e3`, `2.5e+3`, `1e-7` | a decimal exponent, since 0.11 (CRUSH-221); a malformed one (`1e`, `1.e5`) is `Invalid number literal` |
-| String | `"hello"`, `'hello'` | single or double quotes; escapes `\n \t \" \\` |
+| String | `"hello"`, `'hello'` | single or double quotes; escapes `\n \t \r \" \' \\` and Unicode `\u00e9`, `\U0001F600`, `\u{e9}` (below) |
 | Boolean | `true`, `false` | |
 | Null | `null` | |
 | Array | `[1, 2, 3]` | see [Types](types.md) |
 | Object | `{"a": 1, b: 2}` | see [Types](types.md) |
+
+A string literal understands `\n`, `\t`, `\r`, `\"`, `\'` and `\\`, and three Unicode
+forms: `\u` with exactly four hex digits, `\U` with exactly eight, and `\u{...}` with
+one to six. A Unicode escape must name a real character: `\u0000` (NUL) and a
+surrogate such as `\uD800` are compile errors. **Any other backslash is dropped and
+the character after it kept**, with no warning: `"\q"` is `q`, `"\x41"` is `x41`, and
+`"\0"` is the digit `0`, not NUL (the `\0` escape was removed in 0.14).
+
+```crush
+print("a\tb|\u00e9|\U0001F600|\u{e9}")
+print('it\'s')
+print(len("\u00e9"))
+print("\q \x41 \0")
+```
+
+<!-- check: output -->
+```text
+a	b|é|😀|é
+it's
+1
+q x41 0
+```
+
+<!-- check: error -->
+```crush
+print("\u0000")
+```
 
 Hex and binary literals are ordinary integers, so they mix freely with decimal ones:
 

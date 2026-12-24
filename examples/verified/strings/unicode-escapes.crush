@@ -1,0 +1,6 @@
+// \uXXXX, \UXXXXXXXX and \u{...} (1-6 hex digits) name one character each.
+print("\u00e9")
+print("\U0001F600")
+print("\u{e9}\u{1F600}")
+print(len("\u{1F600}"))
+print("x\ry")
