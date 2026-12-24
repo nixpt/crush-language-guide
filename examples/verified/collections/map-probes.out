@@ -1,0 +1,7 @@
+null
+false
+true
+1
+0
+null
+caught: error(type error: expected present map key, got absent key)

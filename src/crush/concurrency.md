@@ -109,6 +109,83 @@ main ends
 [#265](https://github.com/nixpt/crush-ast/pull/265) gave `null`; see
 [#251](https://github.com/nixpt/crush-ast/issues/251).)
 
+## `scope`: structured concurrency
+
+`scope { ... }` (since 0.14, crush-ast #176) waits for every task spawned inside it
+before the program goes on, and evaluates to the array of their results in spawn
+order. It is how to make sure a task runs and to collect what it returns, without
+keeping each handle:
+
+```crush
+fn worker(n) {
+    yield
+    print(n)
+    return n * 2
+}
+let results = scope {
+    spawn worker(1)
+    spawn worker(2)
+}
+print(results)
+```
+
+<!-- check: output -->
+```text
+1
+2
+[2, 4]
+```
+
+The scope joins tasks spawned anywhere while it runs, including from helper
+functions and lambdas called inside it; an empty scope gives `[]`:
+
+```crush
+fn work(n) { return n * 10 }
+fn helper(n) { spawn work(n) }
+let f = |x| { spawn work(x) }
+let r = scope {
+    helper(1)
+    f(2)
+}
+print(r)
+print(scope { })
+```
+
+<!-- check: output -->
+```text
+[10, 20]
+[]
+```
+
+A child's unhandled `throw` (or run-time fault) reaches a `try` around the scope,
+but only **after** every other child has been joined, so no task is left running:
+
+```crush
+fn bad() {
+    yield
+    throw "boom"
+}
+fn ok() {
+    yield
+    print("ok ran")
+    return 1
+}
+try {
+    let r = scope {
+        spawn bad()
+        spawn ok()
+    }
+} catch e {
+    print("caught: " + e)
+}
+```
+
+<!-- check: output -->
+```text
+ok ran
+caught: boom
+```
+
 ## `parallel_map`
 
 `parallel_map(items, f)` calls `f` on every item, each in its own VM, and returns

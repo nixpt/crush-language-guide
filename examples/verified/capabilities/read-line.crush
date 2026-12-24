@@ -1,0 +1,8 @@
+// io.read_line() returns null at end of input, so a blank line ("") and EOF
+// are different (io.read() returns "" for both).
+let line = io.read_line()
+while line != null {
+    print("[" + line + "]")
+    line = io.read_line()
+}
+print("eof")

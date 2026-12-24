@@ -7,14 +7,14 @@ the evidence behind the chapters: every claim about the language was first
 observed by running one of these programs.
 
 > Verified against crush-ast `53807f6f` (`v0.15.5`, the commit in the repository's
-> `CRUSH_AST_COMMIT` file). 155 programs.
+> `CRUSH_AST_COMMIT` file). 162 programs.
 
 | Area | Programs | Covers |
 |---|---:|---|
 | `basics/` | 14 | literals (including hex and binary), `print` vs `io.print`, semicolons, one-line expressions and multi-line literals, comments, return values, scoping, annotations, Nepali keywords |
-| `operators/` | 10 | arithmetic, comparison, `and`/`or`/`not`, short-circuit, string `+`, `\|>`, overflow, division by zero |
+| `operators/` | 13 | arithmetic, comparison, `and`/`or`/`not`, short-circuit, string `+`, `\|>`, overflow, division by zero, bitwise operators and shifts |
 | `strings/` | 8 | indexing, `str.*`, `conv.chr`/`ord`, escapes, string and array slices (`s[a:b]`, `s[::step]`), string methods that don't exist |
-| `collections/` | 11 | arrays, `array.pop` and `a.pop()`, maps (insertion order, subscripts, iteration), `collections.*`, `json.*` |
+| `collections/` | 12 | arrays, `array.pop` and `a.pop()`, maps (insertion order, subscripts, iteration), missing keys, `has_key` and `map_get`, `collections.*`, `json.*` |
 | `control-flow/` | 9 | `if`, `while`/`break`/`continue`, ranges, `match` as expression and statement |
 | `functions/` | 5 | definitions, arity checks, no defaults, top-level visibility, the call-depth quota |
 | `closures/` | 11 | lambdas, function values, calling any expression, capture by reference, counters, loop capture, recursion |
@@ -22,9 +22,9 @@ observed by running one of these programs.
 | `match/` | 3 | struct patterns, and their compile errors |
 | `errors/` | 9 | `try`/`catch`/`throw`, rethrow, catching run-time faults, what `catch` can't catch (including a failing capability), a capability timeout, `result.*` |
 | `modules/` | 23 | the `import` forms, `-L` and `CRUSH_PATH`, module rules and errors, structs across files, the struct/trait name clash, `pub` and `__`, `export` |
-| `capabilities/` | 12 | refusal before running, `--fs` and `--fs-root`, `@capabilities`, `io.read`, `sys.args`, `math.random` |
+| `capabilities/` | 13 | refusal before running, `--fs` and `--fs-root`, `@capabilities`, `io.read`, `io.read_line`, `sys.args`, `math.random` |
 | `polyglot/` | 15 | `--polyglot`, `-> outputs`, JavaScript, chaining, `use @lang`, isolation, errors, bash |
-| `concurrency/` | 7 | `spawn`/`yield`/`await`, `async fn`, `parallel_map` and its rules |
+| `concurrency/` | 9 | `spawn`/`yield`/`await`, `async fn`, `scope`, `parallel_map` and its rules |
 | `annotations/` | 3 | manifest annotations, `@wip`, `@capabilities` |
 | `ai-native/` | 2 | the refused `semantic_switch`, AI expressions not in source |
 | `casm/` | 2 | running assembly text (`.cvms`) with `--cap` |

@@ -128,8 +128,8 @@ bindings and struct patterns; `return match …` returns its value.
 ### Operators ([Operators](../crush/operators.md))
 
 `+ - * / %` · `== != < > <= >=` · `&& || !` or `and or not` (short-circuit) · unary
-`-` · pipeline `|>` · ranges `a..b`, `a..=b`. There is no `**`, `//`, `+=`, bitwise
-operator or ternary. `Int` overflow and division by zero are run-time errors.
+`-` · bitwise `& | ^ << >> ~` on `Int` (Python precedence) · pipeline `|>` · ranges
+`a..b`, `a..=b`. There is no `**`, `//`, `+=` or ternary. `Int` overflow and division by zero are run-time errors.
 
 ### Errors
 

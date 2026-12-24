@@ -330,9 +330,42 @@ name
 age
 ```
 
-Reading a key that isn't there is a runtime error (`expected present map key, got
-absent key`), not `null`. `len(obj)` is rejected (`expected array or string, got
-map`); count `collections.keys(obj)` instead.
+A missing key reads two ways, on purpose (crush-ast CRUSH-347): **`obj.field` gives
+`null`**, while **`obj[key]` is a run-time error** (`expected present map key, got
+absent key`, catchable with `try`), so a typo in a computed key is not a silent
+`null`. To ask first, use `has_key(obj, key)` (true for a present key even when its
+value is `null`) or `map_get(obj, key, default)` (the value when the key is present,
+even a `null` one, else `default`). Both are new in 0.14.
+
+```crush
+let m = {"a": 1, "n": null}
+let k = "z"
+print(m.z)
+print(has_key(m, k))
+print(has_key(m, "n"))
+print(map_get(m, "a", 0))
+print(map_get(m, k, 0))
+print(map_get(m, "n", 0))
+try {
+    print(m[k])
+} catch e {
+    print("caught: " + e)
+}
+```
+
+<!-- check: output -->
+```text
+null
+false
+true
+1
+0
+null
+caught: error(type error: expected present map key, got absent key)
+```
+
+`len(obj)` is rejected (`expected array or string, got map`); count
+`collections.keys(obj)` instead.
 
 ## Structs
 

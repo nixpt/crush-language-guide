@@ -27,9 +27,24 @@ when something doesn't.
   also in the repository ([Engines, AOT and Walkers](engines.md)). Walkers
   translate Python, JavaScript, Rust and other languages into the same CAST.
 
+## New in 0.14
+
+Up to the pinned commit (v0.15.5; 0.15.x changed no language behaviour on these pages).
+
+- **`scope { ... }`**, structured concurrency: joins every task spawned inside it and
+  gives their results in spawn order. ([Concurrency](concurrency.md#scope-structured-concurrency))
+- **Bitwise operators** `& | ^ << >> ~` on `Int`, with Python's precedence.
+  ([Operators](operators.md#bitwise))
+- **`has_key(m, k)` and `map_get(m, k, default)`**: probes for a computed key, since
+  `m[k]` on a missing key is an error and `m.field` is `null`. ([Types](types.md#objects-maps))
+- **`len` counts characters**, as do `str.index_of` and `str.substring`; `str.byte_len` counts bytes.
+  ([Types](types.md#strings))
+- **Array, map and struct literals span lines.** ([Syntax](syntax.md))
+- **`--fs-read-only`** grants the filesystem without writes. ([Capability System](capabilities.md))
+
 ## New since 0.9.0
 
-Up to the pinned commit (v0.13.0); each item links to its page.
+Up to v0.13.0; each item links to its page.
 
 - **Imports and packages.** `import a.b [as x] [{ f }]` loads `.crush` files at
   compile time, through `-L`, `CRUSH_PATH` and crush-pkg dependencies; `pub fn` is
