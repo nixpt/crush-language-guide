@@ -1,6 +1,6 @@
 # Syntax and Grammar
 
-> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03): every runnable block on this
+> Verified against crush-ast `v0.15.5` (`53807f6f`, 2026-12-21): every runnable block on this
 > page was compiled and run with that build.
 
 This chapter covers the lexical structure and grammar that the Crush parser
@@ -200,17 +200,33 @@ print(a + b)
 3
 ```
 
-An expression cannot continue onto the next line, **even inside `()`, `[]` or
-`{}`**: the newline ends it, so a multi-line array, map or argument list is a parse
-error (`unexpected token in expression: newline`). Keep such expressions on one
-line, or build them with several statements. Blocks (`fn`/`if`/`while` bodies,
-lambda bodies, `match` arms) do span lines.
+Array, map and struct literals can span lines (since 0.14, CRUSH-345):
 
-<!-- check: error -->
 ```crush
 let a = [1,
   2]
+let m = {"x": 1,
+  "y": 2}
 print(a)
+print(m)
+```
+
+<!-- check: output -->
+```text
+[1, 2]
+{x: 1, y: 2}
+```
+
+Any other expression still cannot continue onto the next line, **even inside
+`()`**: the newline ends it, so a multi-line argument list or parenthesised
+expression is a parse error (`unexpected token in expression: newline`). Keep
+those on one line, or build them with several statements. Blocks (`fn`/`if`/`while`
+bodies, lambda bodies, `match` arms) do span lines.
+
+<!-- check: error -->
+```crush
+print(1 +
+  2)
 ```
 
 ### Return values

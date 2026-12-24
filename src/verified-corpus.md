@@ -6,12 +6,12 @@ one behaviour per program, each stored next to the exact output it produces. It 
 the evidence behind the chapters: every claim about the language was first
 observed by running one of these programs.
 
-> Verified against crush-ast `dc0d0278` (the commit in the repository's
-> `CRUSH_AST_COMMIT` file). 150 programs.
+> Verified against crush-ast `53807f6f` (`v0.15.5`, the commit in the repository's
+> `CRUSH_AST_COMMIT` file). 155 programs.
 
 | Area | Programs | Covers |
 |---|---:|---|
-| `basics/` | 13 | literals (including hex and binary), `print` vs `io.print`, semicolons, one-line expressions, comments, return values, scoping, annotations, Nepali keywords |
+| `basics/` | 14 | literals (including hex and binary), `print` vs `io.print`, semicolons, one-line expressions and multi-line literals, comments, return values, scoping, annotations, Nepali keywords |
 | `operators/` | 10 | arithmetic, comparison, `and`/`or`/`not`, short-circuit, string `+`, `\|>`, overflow, division by zero |
 | `strings/` | 8 | indexing, `str.*`, `conv.chr`/`ord`, escapes, string and array slices (`s[a:b]`, `s[::step]`), string methods that don't exist |
 | `collections/` | 11 | arrays, `array.pop` and `a.pop()`, maps (insertion order, subscripts, iteration), `collections.*`, `json.*` |
@@ -20,8 +20,8 @@ observed by running one of these programs.
 | `closures/` | 11 | lambdas, function values, calling any expression, capture by reference, counters, loop capture, recursion |
 | `structs/` | 11 | literals, sealing, equality, `impl`, traits, value semantics, C3, bound methods, constructors |
 | `match/` | 3 | struct patterns, and their compile errors |
-| `errors/` | 7 | `try`/`catch`/`throw`, rethrow, catching run-time faults, what `catch` can't catch, `result.*` |
-| `modules/` | 21 | the `import` forms, `-L` and `CRUSH_PATH`, module rules and errors, structs across files, the struct/trait name clash, `pub` and `__`, `export` |
+| `errors/` | 9 | `try`/`catch`/`throw`, rethrow, catching run-time faults, what `catch` can't catch (including a failing capability), a capability timeout, `result.*` |
+| `modules/` | 23 | the `import` forms, `-L` and `CRUSH_PATH`, module rules and errors, structs across files, the struct/trait name clash, `pub` and `__`, `export` |
 | `capabilities/` | 12 | refusal before running, `--fs` and `--fs-root`, `@capabilities`, `io.read`, `sys.args`, `math.random` |
 | `polyglot/` | 15 | `--polyglot`, `-> outputs`, JavaScript, chaining, `use @lang`, isolation, errors, bash |
 | `concurrency/` | 7 | `spawn`/`yield`/`await`, `async fn`, `parallel_map` and its rules |

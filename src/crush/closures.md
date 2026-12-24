@@ -1,6 +1,6 @@
 # Closures and Function Values
 
-> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03). New since the 0.3 line
+> Verified against crush-ast `v0.15.5` (`53807f6f`, 2026-12-21). New since the 0.3 line
 > (crush-ast CRUSH-251).
 
 Functions in Crush are values. A named function can be stored, passed and
