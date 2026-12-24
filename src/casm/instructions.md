@@ -333,7 +333,6 @@ print(p.x)
 
 `crushc --emit casm` writes:
 
-<!-- check: output -->
 ```casm
 ; kind table (COSM): 1 Kind, 0 interfaces
 ;   kind P (crush): fields [x], members [get]
@@ -358,6 +357,7 @@ print(p.x)
     RET
 ```
 
+<!-- check: output -->
 ```text
 7
 7
@@ -376,8 +376,47 @@ them; FastVM, the JIT and the AOT backends refuse a program that needs them (see
 |---|---|---|
 | `exec_lang` | `EXEC_LANG "json"` | run a `@python { }` / `@javascript { }` / `@bash { }` block; the operand is a JSON string with `lang`, `code`, `var_count` and the marshalling lists. Needs the matching `polyglot.<lang>` capability — see [Polyglot](../crush/polyglot.md) |
 | `spawn` `yield` `await` | `SPAWN n` `YIELD` `AWAIT` | real green tasks on the CVM1 VMs, see [Concurrency](../crush/concurrency.md) |
+| `scope_begin` `scope_end` `scope_drain` | `SCOPE_BEGIN` `SCOPE_END` `SCOPE_DRAIN` | `scope { ... }` (0.14): `scope_begin` opens a runtime scope that every `spawn` joins while it is innermost; `scope_end` waits for all its children, pushes their results in spawn order, then throws the first child failure; `scope_drain` joins them and discards results and failures (the compiler uses it when a `throw` leaves the scope, then rethrows). Example below |
 | `ai_query` … (10 names) | `AI_QUERY` … (10 opcodes) | gated through `ai_native.<kind>` capabilities; `ai_capability_discovery`, `ai_adaptation_request`, `ai_semantic_switch` are refused. See [AI-Native CAST](../cast/ai-native.md#what-actually-runs) |
 | `dom_query` `dom_mutate` `dom_event_listener` | `DOM_QUERY` … | **stubs**: lowered to `NOP`; the `dom_native.*` gates exist only for hand-written CVM1 |
+
+A scope by hand: two tasks spawned inside it, joined by `scope_end`, which leaves the
+array of their results on the stack:
+
+<!-- check: casm-json -->
+```json
+{
+  "version": "1.0",
+  "functions": {
+    "w": { "params": [], "locals": [], "body": [
+      {"op": "push_int", "value": 7},
+      {"op": "ret"}
+    ] },
+    "main": { "body": [
+      {"op": "scope_begin"},
+      {"op": "make_closure", "function": "w", "arity": 0, "ncap": 0},
+      {"op": "spawn", "argc": 0},
+      {"op": "pop"},
+      {"op": "make_closure", "function": "w", "arity": 0, "ncap": 0},
+      {"op": "spawn", "argc": 0},
+      {"op": "pop"},
+      {"op": "scope_end"},
+      {"op": "cap_call", "name": "io.print", "argc": 1},
+      {"op": "halt"}
+    ] }
+  },
+  "manifest": { "permissions": ["io.print"] }
+}
+```
+
+<!-- check: output -->
+```text
+[7, 7]
+```
+
+What `crushc --emit casm` makes of `let r = scope { spawn w() }` also wraps the body
+in `enter_try`/`exit_try`, so that a `throw` inside it runs `scope_drain` before it
+is rethrown.
 
 ## What lowers to CVM1
 
@@ -386,16 +425,15 @@ program. It handles exactly these IR operations:
 
 | | |
 |---|---|
-| **Lowered** | every IR operation except the rows below: the stack, arithmetic, comparison, logic, bit (`bit_*`, `shl`, `shr`), `math_*`, `type_of`, `cast`, string, array/collection, object and COSM member ops, calls, jumps, `try`/`throw`, `exec_lang`, `spawn`/`yield`/`await`, and ten `ai_*` ops |
+| **Lowered** | every IR operation except the rows below: the stack, arithmetic, comparison, logic, bit (`bit_*`, `shl`, `shr`), `math_*`, `type_of`, `cast`, string, array/collection, object and COSM member ops, calls, jumps, `try`/`throw`, `exec_lang`, `spawn`/`yield`/`await`, `scope_begin`/`scope_end`/`scope_drain`, and ten `ai_*` ops |
 | **Lowered with a loss** | `new_array` (size ignored: always empty), `new_struct` (→ `NEW_OBJ`, name dropped), `export_var` and the `dom_*` ops (→ `NOP`) |
 | **Rejected** | `break`, `continue` (no loop target in the instruction), `import_var`, `call_host`, `call_interface`, and the declined `ai_capability_discovery`, `ai_adaptation_request`, `ai_semantic_switch`: they fail with `Unsupported CVM1 opcode: NAME at FUNCTION:INDEX` |
 
 (crush-ast keeps this classification exhaustive in its
 `crush-lang-sdk/tests/casm_lowering_completeness.rs`; the spot checks below were
-run against `dc0d0278`.) A bit shift lowers and runs:
+run against `53807f6f`.) A bit shift lowers and runs:
 
 <!-- check: casm-json -->
-<!-- check: output -->
 ```json
 {
   "version": "1.0",
@@ -410,6 +448,7 @@ run against `dc0d0278`.) A bit shift lowers and runs:
 }
 ```
 
+<!-- check: output -->
 ```text
 8
 ```

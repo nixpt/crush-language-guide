@@ -149,8 +149,8 @@ imports are not implemented yet (CRUSH-110).
 | `IntLiteral`, `FloatLiteral`, `StringLiteral`, `BoolLiteral` | `value` |
 | `NullLiteral` | — |
 | `Var` | `name` |
-| `BinaryOp` | `operator`, `left`, `right` — operators as the language spells them: `+ - * / % == != < > <= >= && \|\|` |
-| `UnaryOp` | `operator` (`-`, `!`), `operand` |
+| `BinaryOp` | `operator`, `left`, `right` — operators as the language spells them: `+ - * / % == != < > <= >= && \|\|`, and since 0.14 the bitwise `& \| ^ << >>` |
+| `UnaryOp` | `operator` (`-`, `!`, `~`), `operand` |
 | `Call` | `function` (a name), `args` — a call to a user function |
 | `CapabilityCall` | `name` (`"io.print"`), `args`, **`meta` (required)** |
 | `ArrayLiteral`, `TupleLiteral`, `ListLiteral`, `VectorLiteral`, `SetLiteral` | `elements` |
@@ -162,6 +162,7 @@ imports are not implemented yet (CRUSH-110).
 | `Match` | `expression`, `arms` (`{pattern, body}` pairs) |
 | `Pipeline` | `segments` — `a \|> b \|> c` |
 | `Spawn`, `Await`, `Yield` | green tasks: `Spawn` is `{function, args}` (see [Concurrency](../crush/concurrency.md)) |
+| `Scope` | `body` (statements) — `scope { ... }` (0.14); evaluates to the array of the results of every task spawned while it runs (see [Concurrency](../crush/concurrency.md#scope-structured-concurrency)) |
 | `Lambda` | `params` (`[name, type]` pairs), `body` — what `\|x\| x + k` parses to; captures are worked out by the compiler, not stored in CAST (see [Closures](../crush/closures.md)) |
 | `VectorMath` | `operator`, `args` |
 | `DomQuery` | `query_type`, `selector` |
