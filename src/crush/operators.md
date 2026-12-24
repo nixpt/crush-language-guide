@@ -178,27 +178,80 @@ Piping into a **capability** such as `str.trim` or `conv.to_str` is rejected
 print("  hi  " |> str.trim)
 ```
 
+## Bitwise
+
+`&`, `|`, `^`, `<<`, `>>` and unary `~` work on `Int` (since 0.14, CRUSH-378), with
+Python's precedence: shifts bind looser than `+`/`-`, then `&`, then `^`, then `|`,
+all tighter than comparisons. `>>` is an arithmetic shift (it keeps the sign).
+
+```crush
+print(6 & 3)
+print(6 | 3)
+print(6 ^ 3)
+print(1 << 4)
+print(-1 >> 1)
+print(~5)
+print(1 + 2 << 1)
+print(12 & 10 | 1 ^ 3)
+print(5 & 3 == 1)
+```
+
+<!-- check: output -->
+```text
+2
+7
+5
+16
+-1
+-6
+6
+10
+true
+```
+
+They take `Int` operands only: `true & false` or `1.5 & 1` is a compile error
+(`bitwise operators take int operands`). A shift that leaves the 64-bit range, or
+a negative shift count, is a run-time error (`arithmetic overflow`), like other
+`Int` overflow:
+
+<!-- check: runfail arithmetic overflow -->
+```crush
+print(1 << 63)
+```
+
+`|x| ...` still starts a lambda, and a `|` inside a lambda's body is a bitwise or:
+
+```crush
+let f = |x| x | 1
+print(f(4))
+```
+
+<!-- check: output -->
+```text
+5
+```
+
 ## Not available
 
-Bitwise operators (`&`, `^`, `~`, `<<`, `>>`, and `|` outside a lambda's
-parameter list) are **not** part of the Crush language today: they are parse
-errors, even though CASM has `bit_*` opcodes
-([CASM reference](../casm/instructions.md)). There is no ternary
-`a ? b : c`, no null-coalescing `??`, and no `**`.
+There is no ternary `a ? b : c`, no null-coalescing `??`, and no `**`.
 
 ## Precedence (high → low)
 
 | Level | Operators |
 |---|---|
 | 1 | `()`, `.`, `[]` — call, field access, indexing |
-| 2 | unary `-`, `!` |
+| 2 | unary `-`, `!`, `~` |
 | 3 | `*` `/` `%` |
 | 4 | `+` `-` |
-| 5 | `<` `>` `<=` `>=` |
-| 6 | `==` `!=` |
-| 7 | `&&` / `and` |
-| 8 | `\|\|` / `or` |
-| 9 | `\|>` |
+| 5 | `<<` `>>` |
+| 6 | `&` |
+| 7 | `^` |
+| 8 | `\|` (bitwise or) |
+| 9 | `<` `>` `<=` `>=` |
+| 10 | `==` `!=` |
+| 11 | `&&` / `and` |
+| 12 | `\|\|` / `or` |
+| 13 | `\|>` |
 
 ```crush
 print(2 + 3 * 4)

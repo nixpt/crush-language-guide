@@ -1,0 +1,2 @@
+// Bitwise operators take Int operands only: a compile error otherwise.
+print(true & false)

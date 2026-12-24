@@ -43,6 +43,7 @@ These work with no flags:
 |---|---|
 | `io.print(...)` | print to stdout |
 | `io.read()` | read one line from stdin (empty string at EOF) |
+| `io.read_line()` | read one line from stdin, `null` at EOF (so a blank line `""` and the end differ; CRUSH-239) |
 | `str.concat(...)`, `str.len(s)` | concatenate / length in characters (`str.byte_len(s)` for UTF-8 bytes) |
 | `conv.chr(n)`, `conv.ord(s)` | codepoint ↔ one-character string |
 

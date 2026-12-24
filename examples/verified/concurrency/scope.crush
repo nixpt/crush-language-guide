@@ -1,0 +1,15 @@
+// scope { ... } (0.14, #176) joins every task spawned while it runs, from
+// helpers and lambdas too, and gives their results in spawn order.
+fn work(n) {
+    yield
+    return n * 10
+}
+fn helper(n) { spawn work(n) }
+let f = |x| { spawn work(x) }
+let r = scope {
+    spawn work(1)
+    helper(2)
+    f(3)
+}
+print(r)
+print(scope { })

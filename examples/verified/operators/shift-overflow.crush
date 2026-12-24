@@ -1,0 +1,3 @@
+// A shift out of the 64-bit range is Int overflow, a run-time error.
+print(1 << 62)
+print(1 << 63)

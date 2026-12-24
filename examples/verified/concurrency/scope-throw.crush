@@ -1,0 +1,19 @@
+// A child's throw reaches the try around the scope after every other child
+// has been joined.
+fn bad() {
+    yield
+    throw "boom"
+}
+fn ok() {
+    yield
+    print("ok ran")
+    return 1
+}
+try {
+    let r = scope {
+        spawn bad()
+        spawn ok()
+    }
+} catch e {
+    print("caught: " + e)
+}

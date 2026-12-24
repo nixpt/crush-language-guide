@@ -1,0 +1,15 @@
+// m.field on a missing key is null; m[k] is a catchable error (CRUSH-347).
+// has_key and map_get (0.14) ask first.
+let m = {"a": 1, "n": null}
+let k = "z"
+print(m.z)
+print(has_key(m, k))
+print(has_key(m, "n"))
+print(map_get(m, "a", 0))
+print(map_get(m, k, 0))
+print(map_get(m, "n", 0))
+try {
+    print(m[k])
+} catch e {
+    print("caught: " + e)
+}
