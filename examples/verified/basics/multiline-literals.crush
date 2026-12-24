@@ -1,0 +1,12 @@
+// Array, map and struct literals can span lines (0.15, CRUSH-345).
+struct P { x, y }
+let a = [1,
+  2,
+  3]
+let m = {"name": "ada",
+  "year": 1815}
+let p = P { x: 1,
+  y: 2 }
+print(a)
+print(m)
+print(p.y)

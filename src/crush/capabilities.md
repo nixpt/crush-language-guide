@@ -1,6 +1,6 @@
 # Capability System
 
-> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).
+> Verified against crush-ast `v0.15.5` (`53807f6f`, 2026-12-21).
 
 Crush programs can't touch the outside world directly. Every interaction with the
 host — printing, reading a file, making an HTTP request, spawning a process,
@@ -43,19 +43,21 @@ These work with no flags:
 |---|---|
 | `io.print(...)` | print to stdout |
 | `io.read()` | read one line from stdin (empty string at EOF) |
-| `str.concat(...)`, `str.len(s)` | concatenate / byte length |
+| `str.concat(...)`, `str.len(s)` | concatenate / length in characters (`str.byte_len(s)` for UTF-8 bytes) |
 | `conv.chr(n)`, `conv.ord(s)` | codepoint ↔ one-character string |
 
 ```crush
 print(conv.chr(65))
 print(conv.ord("A"))
 print(str.len("héllo"))
+print(str.byte_len("héllo"))
 ```
 
 <!-- check: output -->
 ```text
 A
 65
+5
 6
 ```
 
@@ -84,6 +86,7 @@ the flag that would grant each:
 | Flag | Capabilities enabled |
 |---|---|
 | (none: on by default) | the standard library: `str.*`, `math.*`, `conv.*`, `collections.*`, `json.*`, `path.*`, `regex.*`, `bytes.*`, `buffer.*`, `binary.*`, `result.*`, `time.format/parse`, `env.os/arch`, `system.*`, plus `sys.args()` / `sys.exit(code)`; pure computation, see [Standard Library](stdlib.md). `--no-stdlib` removes it |
+| `--fs-read-only` | `fs.read`, `fs.read_bytes`, `fs.readlink`, `fs.exists`, `fs.is_dir`, `fs.is_file`, `fs.stat`, `fs.list`, `fs.ls/cat/pwd/cd/find`, `text.head/tail/wc/cut/grep` (no writes) |
 | `--fs` | `fs.read`, `fs.write`, `fs.exists`, `fs.list`, `fs.ls/cat/pwd/cd/mkdir/rm/cp/mv/touch/find`, `text.head/tail/wc/cut/grep` |
 | `--env` | `env.get`, `env.all`, `env.home_dir` |
 | `--time` | `time.now`, `time.now_ms`, `time.now_iso`, `time.elapsed`, `time.sleep`, `async.sleep` |
@@ -131,7 +134,7 @@ print(fs.read("data.txt"))
 
 ```text
 [capabilities] block.crush needs capabilities this run does not grant; nothing was run:
-  --fs: fs.read
+  --fs-read-only: fs.read
 ```
 
 `crush-run caps FILE` answers the same question without running: what the
@@ -320,10 +323,11 @@ Granting only `--tcp` is refused, naming what is missing:
 ```
 
 A host capability that fails (missing file, refused connection, path escape)
-raises `[runtime] <name>: <reason>`, for example `[runtime] fs.read: fs.read
-missing.txt: No such file or directory (os error 2)`. Inside
-[`try`/`catch`](control_flow.md#what-catch-catches) it is caught like any other
-fault; outside one it ends the program.
+raises `[runtime] <name>: <reason>`, for example `[runtime] fs.read: missing.txt:
+No such file or directory (os error 2)`. That ends the program: a failing or refused
+capability is **not** caught by [`try`/`catch`](control_flow.md#what-catch-catches)
+(crush-ast #464), so check first (`fs.exists` before `fs.read`). The one catchable
+capability error is a capability's own `timeout_ms` firing (`<cap>: timed out after N ms`).
 
 ## Declaring what a program uses: `@capabilities`
 

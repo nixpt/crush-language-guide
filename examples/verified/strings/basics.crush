@@ -1,8 +1,10 @@
-// len(s) counts bytes; s[i] is a one-character string; negative indexes count
-// from the end. Use str.substring or s[a:b] (0.9.0) for a range.
+// len(s) counts characters (str.byte_len(s) counts UTF-8 bytes); s[i] is a
+// one-character string; negative indexes count from the end. Use str.substring
+// or s[a:b] (0.9.0) for a range.
 let s = "hello"
 print(len(s))
 print(s[1])
 print(s[-1])
 print(str.substring(s, 1, 3))
 print(len("héllo"))
+print(str.byte_len("héllo"))

@@ -1,7 +1,7 @@
 # Quick Reference
 
 Cheat sheets for the toolchain, the Crush language and CASM. Every code block that
-can run is run by the guide's checker against crush-ast `dc0d0278`. Details live in
+can run is run by the guide's checker against crush-ast `53807f6f`. Details live in
 the chapters linked from each heading.
 
 ## Command line ([Getting Started](../getting-started.md))
@@ -192,11 +192,13 @@ no notes
 ```crush
 io.print("a", "b", 3)
 print(str.len("héllo"))
+print(str.byte_len("héllo"))
 ```
 
 <!-- check: output -->
 ```text
 ab3
+5
 6
 ```
 
@@ -220,7 +222,7 @@ Without the flag the program is refused:
 |---|---|---|
 | `Int` | `42`, `0x2A`, `0b101` | 64-bit, checked overflow |
 | `Float` | `3.14`, `1.5e3` | exponent form since 0.11 |
-| `String` | `"hello"`, `'hello'` | UTF-8; `len` counts bytes |
+| `String` | `"hello"`, `'hello'` | UTF-8; `len` counts characters, `str.byte_len` bytes |
 | `Bool` | `true` | |
 | `Null` | `null` | |
 | array | `[1, 2, 3]` | |

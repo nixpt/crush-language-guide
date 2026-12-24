@@ -1,6 +1,6 @@
 # Crush Overview
 
-> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).
+> Verified against crush-ast `v0.15.5` (`53807f6f`, 2026-12-21).
 
 **Crush** is a small, capability-based scripting language with polyglot blocks,
 and the toolchain around it: a parser, a compiler to bytecode, a sandboxed VM,
@@ -36,8 +36,8 @@ Up to the pinned commit (v0.13.0); each item links to its page.
   enforced per package (since v0.12.0) and a dependency's own dependencies resolve
   (v0.13.0); a struct or trait name declared in two files is a
   compile error. ([Modules](modules.md))
-- **`catch` catches run-time faults**: division by zero, a bad index, a failing
-  capability. ([Control Flow](control_flow.md#what-catch-catches))
+- **`catch` catches run-time faults**: division by zero, a bad index, a capability's
+  own timeout (a failing capability is fatal since 0.15, crush-ast #464). ([Control Flow](control_flow.md#what-catch-catches))
 - **Calls on any expression** (`fs[0](1)`, `make()(2)`, `S { n: 3 }.size()`), the
   method form `a.pop()`, `regex.match` callable, exponent literals (`1.5e3`).
   ([Closures](closures.md#calling-a-function-value), [Types](types.md))

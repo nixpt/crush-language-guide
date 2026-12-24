@@ -1,1 +1,1 @@
-unexpected token in expression: `=`
+compound assignment isn't supported; write `x = x + ...`
