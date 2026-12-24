@@ -58,7 +58,11 @@ def serve():
         def log_message(self, *a):
             pass
     handler = functools.partial(Quiet, directory=str(BOOK))
-    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    # Threaded: Chromium may hold an idle (pre)connection open, which would block a
+    # single-threaded server and time out the next request.
+    class Server(socketserver.ThreadingTCPServer):
+        daemon_threads = True
+    httpd = Server(("127.0.0.1", 0), handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd, f"http://127.0.0.1:{httpd.server_address[1]}/"
 
