@@ -86,6 +86,10 @@ def extract(md: Path, text=None):
             kind = lang if lang in ("crush", "casm") else None
             if lang == "json":
                 kind = next((k for k in ("casmb-fails", "casmb-roundtrip", "cast-load-fails", "casm-json", "cast-json", "cast-validate") if k in pending), None)
+            if kind and "output" in pending:
+                # The expected stdout is the ```text block *after* this one; a
+                # `check: output` above the code block itself is silently ignored.
+                sys.exit(f"{md}:{i + 1}: `<!-- check: output -->` goes directly above the ```text block, not above the code")
             if kind:
                 last = {"file": md, "line": i + 2, "code": body, "d": pending, "expect": None, "kind": kind}
                 yield last

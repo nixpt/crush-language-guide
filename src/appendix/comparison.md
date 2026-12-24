@@ -33,7 +33,6 @@ standard library.
 | Classes | `struct` + `impl` + `trait`; `@kind(resolution: c3, …)` gives Python's MRO | `class` |
 | Ecosystem | tiny; reach Python through `@python { }` | huge |
 
-<!-- check: output -->
 ```crush
 fn greet(name) {
     print("Hello, " + name + "!")
@@ -42,6 +41,7 @@ fn greet(name) {
 greet("Alice")
 ```
 
+<!-- check: output -->
 ```text
 Hello, Alice!
 ```

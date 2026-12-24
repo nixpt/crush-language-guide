@@ -212,7 +212,6 @@ capability named `ai_native.<kind>`. What happens then depends on the host:
   backend will replace, so the gate names are the stable part:
 
 <!-- check: asm-ai -->
-<!-- check: output -->
 ```casm
 .func main
     AI_QUERY "{\"q\": \"capital of France\"}"
@@ -223,6 +222,10 @@ capability named `ai_native.<kind>`. What happens then depends on the host:
 ```text
 {kind: query, echo: [{q: capital of France}], ok: true}
 ```
+
+The three keys print in a different order from run to run: the stub builds its map
+from a hash map ([crush-ast #770](https://github.com/nixpt/crush-ast/issues/770)),
+so the page shows one order and the checker runs the block without comparing it.
 
 - **An embedder that registers nothing** (`Runtime::new()`) gets a run-time error
   from every AI opcode, naming the gate (crush-ast CRUSH-234; before `v0.11.0` the
