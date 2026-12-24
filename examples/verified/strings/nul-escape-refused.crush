@@ -1,0 +1,2 @@
+// A Unicode escape for NUL is a compile error (NUL safety for the C backend).
+print("\u0000")

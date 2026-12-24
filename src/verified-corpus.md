@@ -7,13 +7,13 @@ the evidence behind the chapters: every claim about the language was first
 observed by running one of these programs.
 
 > Verified against crush-ast `53807f6f` (`v0.15.5`, the commit in the repository's
-> `CRUSH_AST_COMMIT` file). 162 programs.
+> `CRUSH_AST_COMMIT` file). 165 programs.
 
 | Area | Programs | Covers |
 |---|---:|---|
 | `basics/` | 14 | literals (including hex and binary), `print` vs `io.print`, semicolons, one-line expressions and multi-line literals, comments, return values, scoping, annotations, Nepali keywords |
 | `operators/` | 13 | arithmetic, comparison, `and`/`or`/`not`, short-circuit, string `+`, `\|>`, overflow, division by zero, bitwise operators and shifts |
-| `strings/` | 8 | indexing, `str.*`, `conv.chr`/`ord`, escapes, string and array slices (`s[a:b]`, `s[::step]`), string methods that don't exist |
+| `strings/` | 11 | indexing, `str.*`, `conv.chr`/`ord`, escapes (Unicode forms, and the pitfall of an unknown escape), string and array slices (`s[a:b]`, `s[::step]`), string methods that don't exist |
 | `collections/` | 12 | arrays, `array.pop` and `a.pop()`, maps (insertion order, subscripts, iteration), missing keys, `has_key` and `map_get`, `collections.*`, `json.*` |
 | `control-flow/` | 9 | `if`, `while`/`break`/`continue`, ranges, `match` as expression and statement |
 | `functions/` | 5 | definitions, arity checks, no defaults, top-level visibility, the call-depth quota |

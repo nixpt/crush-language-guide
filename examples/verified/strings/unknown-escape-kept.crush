@@ -1,0 +1,7 @@
+// PITFALL: an unknown escape drops the backslash and keeps the character,
+// silently. "\0" is the digit 0 (the \0 escape was removed in 0.14), and
+// "\x41" is not "A".
+print("\q")
+print("\x41")
+print(len("\0"))
+print("\0" == "0")
