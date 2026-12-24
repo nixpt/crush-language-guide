@@ -37,7 +37,7 @@ Up to the pinned commit (v0.13.0); each item links to its page.
   (v0.13.0); a struct or trait name declared in two files is a
   compile error. ([Modules](modules.md))
 - **`catch` catches run-time faults**: division by zero, a bad index, a capability's
-  own timeout (a failing capability is fatal since 0.15, crush-ast #464). ([Control Flow](control_flow.md#what-catch-catches))
+  own timeout (a failing capability is fatal, crush-ast #464). ([Control Flow](control_flow.md#what-catch-catches))
 - **Calls on any expression** (`fs[0](1)`, `make()(2)`, `S { n: 3 }.size()`), the
   method form `a.pop()`, `regex.match` callable, exponent literals (`1.5e3`).
   ([Closures](closures.md#calling-a-function-value), [Types](types.md))

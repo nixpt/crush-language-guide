@@ -123,7 +123,7 @@ slice compiled and then failed with `expected array, got str`). Either bound may
 be left out, a negative bound counts from the end, and a bound past the end is
 clamped rather than an error. `stop` is exclusive, and the result is a new string.
 The slice counts characters, not bytes, so it never splits a multi-byte character
-(`len`, `str.index_of` and `str.substring` count characters too, since 0.15):
+(`len`, `str.index_of` and `str.substring` count characters too, since 0.14):
 
 ```crush
 let s = "hello world"

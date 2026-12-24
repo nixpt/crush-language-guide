@@ -200,7 +200,7 @@ print(a + b)
 3
 ```
 
-Array, map and struct literals can span lines (since 0.15, CRUSH-345):
+Array, map and struct literals can span lines (since 0.14, CRUSH-345):
 
 ```crush
 let a = [1,

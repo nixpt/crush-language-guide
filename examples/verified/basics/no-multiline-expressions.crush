@@ -1,7 +1,7 @@
 // An expression cannot continue onto the next line, even inside (): a newline
 // ends it. Keep argument lists and parenthesised expressions on one line, or
 // build them up with several statements. Array, map and struct literals do span
-// lines (0.15, CRUSH-345; see multiline-literals.crush), and so do blocks
+// lines (0.14, CRUSH-345; see multiline-literals.crush), and so do blocks
 // (fn/if/while bodies, lambda bodies and match arms).
 fn add(a, b) { return a + b }
 print(add(1,
