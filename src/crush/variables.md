@@ -106,8 +106,9 @@ print(v)
 1
 ```
 
-Arrays and objects are passed **by reference**, so a function can mutate its
-argument in place:
+Arrays, maps and structs are passed **by sharing**: the parameter gets a copy
+of the reference, so the function and its caller see the same value, and a
+function can mutate its argument in place:
 
 ```crush
 fn add_nine(items) {
@@ -122,6 +123,24 @@ print(xs)
 <!-- check: output -->
 ```text
 [1, 9]
+```
+
+It is not pass by reference: the parameter is not an alias for the caller's
+variable, so assigning a new value to it changes only the function's local:
+
+```crush
+fn replace(items) {
+    items = [9]
+}
+
+let xs = [1]
+replace(xs)
+print(xs)
+```
+
+<!-- check: output -->
+```text
+[1]
 ```
 
 Using a function's local outside it is a compile error:

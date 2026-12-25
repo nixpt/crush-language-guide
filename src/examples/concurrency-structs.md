@@ -3,7 +3,8 @@
 > Verified against crush-ast `v0.15.5` (`53807f6f`, 2026-12-21).
 
 A struct is declared once (on one line), built with a literal, and given methods
-in an `impl` block. Structs are passed by reference.
+in an `impl` block. Structs are passed by sharing, like arrays and maps (see
+[Variables and Scoping](../crush/variables.md#function-scope)).
 
 ```crush
 struct Point { x: Float, y: Float }
