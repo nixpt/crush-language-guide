@@ -4,8 +4,10 @@
 
 Crush's "standard library" is a set of **capabilities** — dotted functions such
 as `str.split` and `math.sqrt` — that the host registers. It is *not* a module
-system: there is no `import std.io`, and `import` does not load anything yet
-(crush-ast **CRUSH-110**). You call these functions by their full dotted name.
+system: `import` loads `.crush` files at compile time (see
+[Modules, Packages and Visibility](modules.md)), and there is no `std.*`
+module tree (`import std.io` does not exist). You call these functions by their
+full dotted name.
 
 ## Turning it on
 
@@ -42,6 +44,7 @@ result as a condition rather than comparing it with `== 1` or `== true`.
 | `str.repeat(s, n)` | string |
 | `str.substring(s, start, end)` | string (`end` exclusive) |
 | `str.char_at(s, i)`, `str.index_of(s, sub)` | one-char string / index |
+| `str.byte_len(s)` | UTF-8 byte length |
 | `str.format(template, value)` | the first `{}` replaced by `value` (exactly two arguments) |
 | `str.format(template, args)` | `{}` placeholders filled from `args` |
 
@@ -76,9 +79,11 @@ el
 
 ## Math — `math.*`
 
-`math.sqrt`, `math.abs`, `math.floor`, `math.ceil`, `math.round`, `math.sin`,
-`math.cos`, `math.tan`, `math.pow(base, exp)`, `math.min(a, b)`, `math.max(a, b)`,
-`math.pi()`. Results are `Float`. `math.random()`, `math.random_int(lo, hi)`
+`math.sqrt`, `math.abs`, `math.floor`, `math.ceil`, `math.round`, `math.trunc`,
+`math.sin`, `math.cos`, `math.tan`, `math.atan2(y, x)`, `math.log`, `math.log10`,
+`math.exp`, `math.pow(base, exp)`, `math.min(a, b)`, `math.max(a, b)`,
+`math.pi()`, `math.is_nan(x)`, `math.is_inf(x)`. Results are `Float` (except
+`is_nan` and `is_inf`, which return `Bool`). `math.random()`, `math.random_int(lo, hi)`
 (requires `lo < hi`) and `math.seed(n)` use a deterministic built-in generator
 (crush-ast CRUSH-116), so seeded runs are reproducible.
 
@@ -245,17 +250,26 @@ print(regex.match("([a-z]+)([0-9]+)", "abc123"))
 ## Other families
 
 Also in the standard library: `bytes.*` (`from_string`, `to_string`, `len`,
-`slice`), `buffer.*` (`alloc`, `read`, `write`, `freeze`), `binary.read_*` /
-`binary.write_*` (u16/u32/u64, big/little endian), `result.*` (`ok`, `err`,
-`is_ok`, `unwrap` — results are plain `{ok, value}` objects), `text.sort`,
-`text.uniq`, `time.format`, `time.parse`, `env.os`, `env.arch`, and the `system.*`
-helpers implemented in Crush itself (`crates/crush-lang-sdk/sbl/`).
+`slice`, `get`, `concat`, `to_hex`, `from_hex`, `to_base64`, `from_base64`),
+`buffer.*` (`alloc`, `read`, `write`, `freeze`), `binary.read_*` /
+`binary.write_*` (u16/u32/u64, big/little endian), `compress.*` (`gzip`,
+`gunzip`), `int.parse(text[, radix])`, `err.*` (`new`, `kind`, `message`,
+`code`), `result.*` (`ok`, `err`, `is_ok`, `unwrap` — results are plain
+`{ok, value}` objects), `text.sort`, `text.uniq`, `time.format`, `time.parse`,
+`env.os`, `env.arch`, and the `system.*` helpers implemented in Crush itself
+(`crates/crush-lang-sdk/sbl/`).
 
 ```crush
 print(result.unwrap(result.ok(5)))
 print(result.ok(5))
 print(result.is_ok(result.err("no")))
 print(str.format("Hello {}!", "World"))
+print(int.parse("ff", 16))
+let b = bytes.from_string("hi")
+print(bytes.to_hex(b))
+print(bytes.to_string(compress.gunzip(compress.gzip(b))))
+let e = err.new("io", "not found", 404)
+print(err.kind(e))
 ```
 
 <!-- check: output -->
@@ -264,6 +278,10 @@ print(str.format("Hello {}!", "World"))
 {ok: true, value: 5}
 false
 Hello World!
+255
+6869
+hi
+io
 ```
 
 `env.os()` and `env.arch()` return the host's OS and CPU names (`linux`,
