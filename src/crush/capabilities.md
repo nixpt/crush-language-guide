@@ -42,6 +42,7 @@ These work with no flags:
 | Capability | Description |
 |---|---|
 | `io.print(...)` | print to stdout |
+| `io.eprint(...)` | the same, to stderr (CRUSH-241) |
 | `io.read()` | read one line from stdin (empty string at EOF) |
 | `io.read_line()` | read one line from stdin, `null` at EOF (so a blank line `""` and the end differ; CRUSH-239) |
 | `str.concat(...)`, `str.len(s)` | concatenate / length in characters (`str.byte_len(s)` for UTF-8 bytes) |
@@ -452,10 +453,10 @@ Be honest with yourself about the isolation you actually get:
 ## Not implemented
 
 The following capabilities appeared in earlier revisions of this guide but do not
-exist in the runtime: `io.eprint`, `fs.delete`, `sys.exec`, `sys.env`,
+exist in the runtime: `fs.delete`, `sys.exec`, `sys.env`,
 `net.get`, `net.post`, `net.http`, `type.of`, `console.print`,
-`array.length`, `map.keys`, `map.has_key`, and `module.load` (what `import`
-lowers to — crush-ast **CRUSH-110**). Use the replacements above
+`array.length`, `map.keys`, `map.has_key`, and `module.load` (`import` loads
+modules at compile time; see [Modules](modules.md)). Use the replacements above
 (`fs.rm`, `env.get`, `net.http_get`, `conv.type_of`, `len`, …). `sys.args()` and
 `sys.exit(code)` do exist now (ambient).
 

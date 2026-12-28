@@ -289,8 +289,8 @@ io
 
 ## Not in the library
 
-There is no `std.*` module tree, `io.eprint`, `array.length` or `map.*`. For
-output use `print`/`io.print`; for the process environment use `env.get`
+There is no `std.*` module tree, `array.length` or `map.*`. For
+output use `print`/`io.print` (`io.eprint` for stderr); for the process environment use `env.get`
 (`--env`). Program arguments are `sys.args()`, an array of what follows the file
 name on the command line (`crush run prog.crush a b` → `[a, b]`), and
 `sys.exit(code)` stops the program with that exit status.
