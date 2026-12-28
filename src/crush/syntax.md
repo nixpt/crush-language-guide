@@ -103,10 +103,22 @@ and    or     not      true    false   null
 the top level of a file (see [Structs, Methods and Kinds](structs.md)), so a
 variable may still be called `impl`.
 
-The lexer also recognises a handful of localised keyword aliases —
-`karya`/`manau`/`yadi`/`natra`/`farkau`/`jaba_samma`/`sahi`/`galat` (Nepali) plus a
-few Chinese and Japanese forms — which map to `fn`/`let`/`if`/`else`/`return`/
-`while`/`true`/`false`:
+The lexer also recognises localised keyword aliases. They are **experimental**:
+outside the 1.0 syntax promise, so they may change or go away in a later release
+(crush-ast CRUSH-491). Write the English keywords in code you want to keep.
+
+| Keyword | Nepali | Chinese | Japanese |
+|---|---|---|---|
+| `fn` | `karya` | `函数` | `関数` |
+| `let` | `manau` | `设` | `させ` |
+| `if` | `yadi` | `如果` | `もし` |
+| `else` | `natra` | `否则` | `それ以外` |
+| `while` | `jaba_samma` | `只要` | `間` |
+| `return` | `farkau` | `返回` | `戻る` |
+| `true` | `sahi` | `真` | `本当` |
+| `false` | `galat` | `假` | `偽` |
+
+Each alias is the same token as its English keyword:
 
 ```crush
 karya sign(x) {
