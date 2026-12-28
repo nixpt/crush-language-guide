@@ -234,7 +234,7 @@ Annotations (`: Int`, `-> Int`) are checked at compile time and are optional.
 
 ## Capabilities at a glance
 
-| Always on | `io.print` `io.read` `io.is_tty` `str.concat` `str.len` `conv.chr` `conv.ord` `sys.args` `sys.exit` |
+| Always on | `io.print` `io.eprint` `io.read` `io.is_tty` `str.concat` `str.len` `conv.chr` `conv.ord` `sys.args` `sys.exit` |
 |---|---|
 | Standard library (default) | `str.*` `math.*` `conv.*` `collections.*` `json.*` `path.*` `regex.*` `bytes.*` `buffer.*` `binary.*` `compress.*` `int.parse` `err.*` `result.*` `text.*` `time.format` `time.parse` `env.os` `env.arch` `system.*` |
 | `--fs` | `fs.read` `fs.write` `fs.exists` `fs.list` `fs.mkdir` … |
