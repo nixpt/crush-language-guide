@@ -237,10 +237,11 @@ Blocks are delimited by `{ }` and are used by functions, `if`, loops and
 `try`/`catch`. A bare block as a statement is not supported; use `if true { ... }`
 if you need one.
 
-Names resolve at **function level**, not per block: after a `let` inside an `if`
-or loop body, the name refers to that binding for the rest of the function (see
-[Variables](variables.md)). Each execution of a `let` does create a fresh
-binding, which is what a [closure](closures.md) captures.
+A `let` belongs to the **block** it is written in: after the `if` or loop body
+ends, the name means what it meant before (see [Variables](variables.md)). To
+update an outer variable from inside a block, assign without `let`. Each
+execution of a `let` creates a fresh binding, which is what a
+[closure](closures.md) captures.
 
 ## Variables and functions
 

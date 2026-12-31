@@ -1,0 +1,14 @@
+// A `let` inside an if/while body makes a new variable for that block:
+// the outer one keeps its value. Assign without `let` to update it.
+let x = 1
+if true {
+    let x = 2
+    print(x)
+}
+print(x)
+
+let i = 0
+while i < 3 {
+    i = i + 1
+}
+print(i)

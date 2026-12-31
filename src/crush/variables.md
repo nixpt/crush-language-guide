@@ -227,14 +227,15 @@ print(x)
 10
 ```
 
-**Within one function**, re-declaring an *outer* name inside a block is not a
-shadow limited to that block: after the block, the name `x` means the new
-binding for the rest of the function. So this program prints `2`:
+**Within one function**, a `let` inside a block makes a new variable for that
+block, even when an outer variable has the same name. After the block, the name
+means the outer variable again. So this program prints `2`, then `1`:
 
 ```crush
 let x = 1
 if true {
     let x = 2
+    print(x)
 }
 print(x)
 ```
@@ -242,18 +243,38 @@ print(x)
 <!-- check: output -->
 ```text
 2
+1
 ```
 
-Each `let` still creates a *fresh* binding, which only shows when a closure
-captured the earlier one: it keeps seeing the old variable.
+To **update** the outer variable, assign without `let`. This matters most in
+loops:
+
+```crush
+let i = 0
+while i < 3 {
+    i = i + 1
+}
+print(i)
+```
+
+<!-- check: output -->
+```text
+3
+```
+
+**Pitfall:** with `let i = i + 1` in that loop, each pass makes a new `i` and the
+outer one stays `0`, so the loop never ends.
+
+A closure keeps seeing the variable it captured, whatever an inner block names
+its own:
 
 ```crush
 let x = 1
 let get = || x
 if true {
     let x = 2
+    print(x)
 }
-print(x)
 print(get())
 ```
 
