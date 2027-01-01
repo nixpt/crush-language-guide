@@ -3,7 +3,7 @@
 Crush is alpha software. This page gets you from a clean machine to a running
 program, and then shows how to embed the VM in a Rust application.
 
-> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03), built from source as the
+> Verified against crush-ast `v0.15.5` (`53807f6f`, 2026-12-21), built from source as the
 > guide's CI does. That commit is newer than the latest release, **v0.11.2**
 > (2026-11-07): a few things on these pages (catching run-time faults, `a.pop()`,
 > calling any expression, the struct-name clash error, `--max-wall-ms`, the
@@ -152,7 +152,7 @@ crush run --tcp prog.crush                       # tcp.connect / send / recv (cl
 crush-run caps prog.crush                        # what does it need? (runs nothing)
 ```
 
-For example, this reads a file, so it needs `--fs`:
+For example, this reads a file, so it needs `--fs-read-only` (or `--fs`):
 
 <!-- check: runfail fs.read -->
 ```crush
@@ -160,7 +160,8 @@ print(fs.read("notes.txt"))
 ```
 
 Run it without the flag and nothing runs: `needs capabilities this run does not
-grant; nothing was run: --fs: fs.read`. The full flag list is in
+grant; nothing was run: --fs-read-only: fs.read` (the hint names the narrowest flag
+that grants it). The full flag list is in
 [Capability System](crush/capabilities.md) (`crush-run run --help` prints it
 too).
 
@@ -233,7 +234,7 @@ fn main() -> anyhow::Result<()> {
 }
 ```
 
-Both snippets are compiled and run against crush-ast `dc0d0278` by
+Both snippets are compiled and run against crush-ast `53807f6f` by
 `scripts/check-examples.py --crush-ast`. `Runtime::new()` registers only the
 built-in primitives (`io.print`, `io.read`, …); to expose more — the standard
 library, filesystem, polyglot — build a `HostCaps` with `HostCapsBuilder` and pass

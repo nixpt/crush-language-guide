@@ -1,6 +1,6 @@
 # Data Types
 
-> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).
+> Verified against crush-ast `v0.15.5` (`53807f6f`, 2026-12-21).
 
 Crush is dynamically typed at run time, with a **static checker** that catches
 obvious mismatches at compile time when you add type annotations. This chapter
@@ -90,7 +90,8 @@ Count: 42
 Pi is 3.14
 ```
 
-`len(s)` is the byte length and `s[i]` yields a one-character string (a negative
+`len(s)` counts characters (Unicode scalar values; `str.byte_len(s)` gives the UTF-8
+byte length) and `s[i]` yields a one-character string (a negative
 index counts from the end). The standard library's `str.*` capabilities add
 `str.split`, `str.trim`, `str.to_upper`, `str.substring` and friends — see
 [Standard Library](stdlib.md). Strings have no methods: `s.to_upper()` fails at run time
@@ -122,7 +123,7 @@ slice compiled and then failed with `expected array, got str`). Either bound may
 be left out, a negative bound counts from the end, and a bound past the end is
 clamped rather than an error. `stop` is exclusive, and the result is a new string.
 The slice counts characters, not bytes, so it never splits a multi-byte character
-(unlike `len`, which counts bytes):
+(`len`, `str.index_of` and `str.substring` count characters too, since 0.14):
 
 ```crush
 let s = "hello world"

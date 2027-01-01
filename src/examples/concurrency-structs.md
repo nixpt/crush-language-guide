@@ -1,6 +1,6 @@
 # Structs (and Concurrency)
 
-> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).
+> Verified against crush-ast `v0.15.5` (`53807f6f`, 2026-12-21).
 
 A struct is declared once (on one line), built with a literal, and given methods
 in an `impl` block. Structs are passed by reference.

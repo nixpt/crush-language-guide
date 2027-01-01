@@ -4,7 +4,7 @@ How Crush relates to the languages people usually compare it with. Crush is **al
 the language is small, the standard library is a set of host capabilities, and several
 features in its design (remote imports, an executing AI layer) are not implemented yet.
 The comparisons below are about what is real today (verified against crush-ast
-`dc0d0278`).
+`53807f6f`).
 
 ## What Crush is for
 

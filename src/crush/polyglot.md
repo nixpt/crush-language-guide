@@ -1,6 +1,6 @@
 # Polyglot Programming
 
-> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03), with Python 3.14, Node 26 and
+> Verified against crush-ast `v0.15.5` (`53807f6f`, 2026-12-21), with Python 3.14, Node 26 and
 > bash 5.3 on the host.
 
 A Crush program can embed code from other languages with `@language { ... }`
@@ -226,7 +226,7 @@ print(out)
 An output variable that can't be serialised to JSON (a class instance, an open
 file, a function) fails the block with a clear error rather than being dropped:
 
-<!-- check: runfail cannot marshal output variable(s) obj -->
+<!-- check: runfail could not hand back its output: output `obj` is a C -->
 <!-- check: flags --polyglot -->
 ```crush
 @python -> obj {
@@ -381,8 +381,8 @@ raise ValueError("x")
 ValueError: x
 ```
 
-A guest failure is **not** catchable with Crush `try`/`catch`, unlike a VM fault
-or a failing capability ([Control Flow](control_flow.md#what-catch-catches)). Handle expected
+A guest failure is **not** catchable with Crush `try`/`catch`, like a failing
+capability and unlike a VM fault such as `1 / 0` ([Control Flow](control_flow.md#what-catch-catches)). Handle expected
 failures inside the block (`try:` / `except:` in Python) and return a value that
 says what happened. Failures to *start* a sandboxed block — package resolution,
 missing `bwrap` — are reported separately as `sandbox setup failed`, so a

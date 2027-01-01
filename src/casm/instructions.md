@@ -3,7 +3,7 @@
 Every instruction has two spellings: the **JSON name** used in the CASM IR
 (`"op": "push_int"`) and the **CVM1 mnemonic** used in the text assembly and the
 binary (`PUSH`). The tables below give both, the operand, and the stack effect.
-Behaviour was checked against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03); the examples at the
+Behaviour was checked against crush-ast `v0.15.5` (`53807f6f`, 2026-12-21); the examples at the
 end of each section are run by this guide's checker.
 
 ## Reading stack effects
