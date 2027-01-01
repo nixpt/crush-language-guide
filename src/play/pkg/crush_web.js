@@ -5,8 +5,9 @@
  * line pending, then pauses (`status: "need_input"`) with all its state kept
  * until the page supplies a line.
  *
- * Every method returns `{ status, output, error?, steps }` where `output` is
- * only what was printed *during that call* — append it to your terminal.
+ * Every method returns `{ status, output, stderr, error?, steps }` where `output`
+ * (and `stderr`, for `io.eprint`) is only what was printed *during that call* —
+ * append it to your terminal.
  * [`Session::transcript`] returns everything so far. `steps` is cumulative
  * and the `max_steps` budget covers the whole session. A compile error is
  * reported by the first `run()` as `status: "error"`, not thrown. Once a
@@ -95,6 +96,7 @@ export class Session {
     /**
      * The pending `@lang` block (`need_lang`) ran: `stdout` is everything it
      * printed (with the result-sentinel line its marshaling prints). Continue.
+     * With no block waiting nothing changes; see [`Session::lang_report`].
      * @param {string} stdout
      * @returns {any}
      */
@@ -153,7 +155,7 @@ export function check(source) {
 }
 
 /**
- * Compile and run Crush source, returning `{ output, steps, halted,
+ * Compile and run Crush source, returning `{ output, stderr, steps, halted,
  * exit_code? }` as a plain JS object, or throwing a string error (compile
  * failure or VmError). `exit_code` is set when the program called
  * `sys.exit`; `steps` is then 0 (not reported on that path).
@@ -172,7 +174,7 @@ export function execute(source) {
 
 /**
  * Compile and run Crush source with options `{ stdin?, max_steps?, args?, grants? }`,
- * returning `{ ok, output, error?, exit_code?, steps }`. `io.read` takes lines from
+ * returning `{ ok, output, stderr, error?, exit_code?, steps }`. `io.read` takes lines from
  * `stdin` and returns `""` once it runs out. Compile and runtime errors come
  * back as `ok: false` with output printed before the error kept; only
  * malformed options throw.
@@ -202,7 +204,7 @@ export function init_panic_hook() {
  * Run a pre-compiled `.cvm` blob (`crush-pkg build`'s `target/<name>.cvm`,
  * or any `crush_vm::Program::to_blob()` output). No parsing or compilation
  * happens here — this is strictly cheaper than [`execute`] when the source
- * was already compiled ahead of time. Returns `{ output, steps, halted }`,
+ * was already compiled ahead of time. Returns `{ output, stderr, steps, halted }`,
  * or throws a string error (bad blob format or VmError).
  * @param {Uint8Array} bytes
  * @returns {any}

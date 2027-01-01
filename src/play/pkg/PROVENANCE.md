@@ -3,11 +3,11 @@
 Generated files. Do not edit by hand.
 
 `crush_web_bg.wasm` and `crush_web.js` are the browser build of the `crush-web`
-crate, **built locally** with `scripts/build-play-pkg` from the crush-ast `v0.15.5` tag
-(the GitHub releases stop at `v0.13.0`, so there is no `crush-web` tarball to download):
+crate, **built locally** with `scripts/build-play-pkg` from the crush-ast `v0.17.0` tag
+(that tag has no GitHub release yet, so there is no `crush-web` tarball to download):
 
 - source: [nixpt/crush-ast](https://github.com/nixpt/crush-ast) commit
-  `53807f6ff8b64b5533669cdb57107fa871533466` (`v0.15.5`, 2026-12-21), the
+  `8237f27f544b92326129ee668529cfc89c3c20be` (`v0.17.0`, 2027-01-01), the
   same commit the guide's examples are verified against (`CRUSH_AST_COMMIT`).
 - features: the defaults (`stdlib`, `panic-hook`) plus **`polyglot-javascript`**
   and **`polyglot-python`**, so a granted `@javascript` / `@python` block gets
@@ -15,14 +15,14 @@ crate, **built locally** with `scripts/build-play-pkg` from the crush-ast `v0.15
   page runs the block with `src/play/guest-js.js` (with `src/play/node-inspect.js`),
   or `src/play/guest-py.js` in Pyodide, `src/play/pyodide.json`; see
   `src/play/worker.js`)
-- toolchain: rustc 1.100.0 for `wasm32-unknown-unknown` with crush-web's own release
+- toolchain: rustc 1.100.1 for `wasm32-unknown-unknown` with crush-web's own release
   profile (`opt-level = "s"`, LTO, one codegen unit), then `wasm-bindgen 0.2.126
   --target web --remove-name-section`, local paths remapped. No `wasm-opt` pass.
-- size: `crush_web_bg.wasm` is **7,155,581 bytes (2,303,002 gzipped)**.
+- size: `crush_web_bg.wasm` is **7,370,847 bytes (2,385,546 gzipped)**.
 - sha256 (the `.wasm` hash depends on the checkout path, see the script):
-  - `crush_web_bg.wasm` `7efa0ff0fbc7a0a1d3b2bee2ee279b94ecc00f163fd454575fc0b6b8dd3a455d`
-  - `crush_web.js` `3f4c724d6ff16488d12b9ee2416fe4eb2164ed534eed2dd0817d3776bbcbd3be`
-    (byte-identical to the previous build's glue)
+  - `crush_web_bg.wasm` `60d4725873ad69ecb8cf934837fe025fa3450d6738e48328013c0074b4fa3eff`
+  - `crush_web.js` `bcb73ba0f5f6f64053c56bf6d926e573e53f723cccd3785221c686804b666d42`
+    (differs from the previous build's glue only in comments)
 
 > **`fs` in the browser.** At `v0.12.0` granting the in-memory filesystem (`fs`)
 > panicked before the program ran (`SystemTime::now` on `wasm32-unknown-unknown`).
