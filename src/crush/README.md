@@ -1,6 +1,6 @@
 # Crush Overview
 
-> Verified against crush-ast `v0.15.5` (`53807f6f`, 2026-12-21).
+> Verified against crush-ast `v0.17.0` (`8237f27f`, 2027-01-01).
 
 **Crush** is a small, capability-based scripting language with polyglot blocks,
 and the toolchain around it: a parser, a compiler to bytecode, a sandboxed VM,
@@ -29,8 +29,12 @@ when something doesn't.
 
 ## New since 0.9.0
 
-Up to the pinned commit (v0.13.0); each item links to its page.
+Up to the pinned commit (v0.17.0); each item links to its page.
 
+- **A `let` belongs to its block** (v0.17.0, crush-ast #634). A loop that counts with
+  `let i = i + 1` no longer ends: drop the `let`. ([Variables](variables.md))
+- **Anything inside `()` or `[]` can span lines** (v0.17.0, crush-ast #627).
+  ([Syntax](syntax.md))
 - **Imports and packages.** `import a.b [as x] [{ f }]` loads `.crush` files at
   compile time, through `-L`, `CRUSH_PATH` and crush-pkg dependencies; `pub fn` is
   enforced per package (since v0.12.0) and a dependency's own dependencies resolve

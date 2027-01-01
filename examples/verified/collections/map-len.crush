@@ -1,4 +1,5 @@
-// len() works on arrays and strings, not maps: count collections.keys(m).
+// len(m) counts a map's entries (a type error before 0.15.57).
 let m = {"a": 1, "b": 2}
-print(len(collections.keys(m)))
 print(len(m))
+print(len(collections.keys(m)))
+print(len({}))

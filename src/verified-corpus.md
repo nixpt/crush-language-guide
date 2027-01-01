@@ -6,12 +6,12 @@ one behaviour per program, each stored next to the exact output it produces. It 
 the evidence behind the chapters: every claim about the language was first
 observed by running one of these programs.
 
-> Verified against crush-ast `53807f6f` (`v0.15.5`, the commit in the repository's
-> `CRUSH_AST_COMMIT` file). 155 programs.
+> Verified against crush-ast `8237f27f` (`v0.17.0`, the commit in the repository's
+> `CRUSH_AST_COMMIT` file). 157 programs.
 
 | Area | Programs | Covers |
 |---|---:|---|
-| `basics/` | 14 | literals (including hex and binary), `print` vs `io.print`, semicolons, one-line expressions and multi-line literals, comments, return values, scoping, annotations, Nepali keywords |
+| `basics/` | 16 | literals (including hex and binary), `print` vs `io.print`, semicolons, one-line expressions, multi-line literals and brackets, comments, return values, scoping, annotations, Nepali keywords |
 | `operators/` | 10 | arithmetic, comparison, `and`/`or`/`not`, short-circuit, string `+`, `\|>`, overflow, division by zero |
 | `strings/` | 8 | indexing, `str.*`, `conv.chr`/`ord`, escapes, string and array slices (`s[a:b]`, `s[::step]`), string methods that don't exist |
 | `collections/` | 11 | arrays, `array.pop` and `a.pop()`, maps (insertion order, subscripts, iteration), `collections.*`, `json.*` |

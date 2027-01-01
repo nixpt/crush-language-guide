@@ -1,6 +1,6 @@
 # Syntax and Grammar
 
-> Verified against crush-ast `v0.15.5` (`53807f6f`, 2026-12-21): every runnable block on this
+> Verified against crush-ast `v0.17.0` (`8237f27f`, 2027-01-01): every runnable block on this
 > page was compiled and run with that build.
 
 This chapter covers the lexical structure and grammar that the Crush parser
@@ -217,16 +217,41 @@ print(m)
 {x: 1, y: 2}
 ```
 
-Any other expression still cannot continue onto the next line, **even inside
-`()`**: the newline ends it, so a multi-line argument list or parenthesised
-expression is a parse error (`unexpected token in expression: newline`). Keep
-those on one line, or build them with several statements. Blocks (`fn`/`if`/`while`
-bodies, lambda bodies, `match` arms) do span lines.
+So can anything inside `()` or `[]`: call arguments, parameter lists,
+parenthesised expressions and indexes, with a trailing comma if you like (since
+0.17, crush-ast #627):
+
+```crush
+fn add(
+  a,
+  b,
+) {
+  return a + b
+}
+print(add(
+  1,
+  2,
+))
+let total = (1 +
+  2)
+print(total)
+```
+
+<!-- check: output -->
+```text
+3
+3
+```
+
+**Outside** brackets a newline still ends the expression, so an operator at the end
+of a line is a parse error (`unexpected token in expression: newline`). Put the
+expression in `()`, or keep it on one line. Blocks (`fn`/`if`/`while` bodies, lambda
+bodies, `match` arms) do span lines.
 
 <!-- check: error -->
 ```crush
-print(1 +
-  2)
+let total = 1 +
+  2
 ```
 
 ### Return values

@@ -1,0 +1,19 @@
+// Parameters, call arguments, (...) and [...] can span lines, with trailing
+// commas and comments (0.17, crush-ast #627).
+fn add(
+  a, // the first number
+  b,
+) {
+  return a + b
+}
+print(add(
+  1,
+  2,
+))
+let total = (1 +
+  2)
+print(total)
+let xs = [10, 20]
+print(xs[
+  1
+])

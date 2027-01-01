@@ -3,7 +3,7 @@
 Every instruction has two spellings: the **JSON name** used in the CASM IR
 (`"op": "push_int"`) and the **CVM1 mnemonic** used in the text assembly and the
 binary (`PUSH`). The tables below give both, the operand, and the stack effect.
-Behaviour was checked against crush-ast `v0.15.5` (`53807f6f`, 2026-12-21); the examples at the
+Behaviour was checked against crush-ast `v0.17.0` (`8237f27f`, 2027-01-01); the examples at the
 end of each section are run by this guide's checker.
 
 ## Reading stack effects
@@ -209,7 +209,7 @@ boom
 | `array_pop` / `arr_pop` | `ARR_POP` | — | `array → array v` | |
 | `index` / `arr_get` | `ARR_GET` | — | `array i → v` | also indexes objects/strings |
 | `arr_set` | `ARR_SET` | — | `array i v → array` | |
-| `len` / `arr_len` | `ARR_LEN` | — | `array → n` | works on strings too |
+| `len` / `arr_len` | `ARR_LEN` | — | `array → n` | works on strings and maps too |
 | `make_range` | `MAKE_RANGE` | — | `start end → range` | `1..4` yields 1, 2, 3 |
 | `new_tuple` `new_list` `new_vector` `new_set` | `NEW_TUPLE n` etc. | `size` | `v₁…vₙ → coll` | plus `TUPLE_PUSH` `LIST_PUSH` `VECTOR_PUSH` `SET_PUSH` |
 | `new_obj` | `NEW_OBJ` | — | `→ obj` | empty object |

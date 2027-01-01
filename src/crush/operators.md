@@ -2,7 +2,7 @@
 
 Crush's operators are deliberately few.
 
-> Verified against crush-ast `v0.15.5` (`53807f6f`, 2026-12-21).
+> Verified against crush-ast `v0.17.0` (`8237f27f`, 2027-01-01).
 
 ## Arithmetic
 

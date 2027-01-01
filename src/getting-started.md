@@ -3,7 +3,7 @@
 Crush is alpha software. This page gets you from a clean machine to a running
 program, and then shows how to embed the VM in a Rust application.
 
-> Verified against crush-ast `v0.15.5` (`53807f6f`, 2026-12-21), built from source as the
+> Verified against crush-ast `v0.17.0` (`8237f27f`, 2027-01-01), built from source as the
 > guide's CI does. That commit is newer than the latest release, **v0.11.2**
 > (2026-11-07): a few things on these pages (catching run-time faults, `a.pop()`,
 > calling any expression, the struct-name clash error, `--max-wall-ms`, the
@@ -234,7 +234,7 @@ fn main() -> anyhow::Result<()> {
 }
 ```
 
-Both snippets are compiled and run against crush-ast `53807f6f` by
+Both snippets are compiled and run against crush-ast `8237f27f` by
 `scripts/check-examples.py --crush-ast`. `Runtime::new()` registers only the
 built-in primitives (`io.print`, `io.read`, …); to expose more — the standard
 library, filesystem, polyglot — build a `HostCaps` with `HostCapsBuilder` and pass

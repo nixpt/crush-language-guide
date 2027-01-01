@@ -1,6 +1,6 @@
 # Data Types
 
-> Verified against crush-ast `v0.15.5` (`53807f6f`, 2026-12-21).
+> Verified against crush-ast `v0.17.0` (`8237f27f`, 2027-01-01).
 
 Crush is dynamically typed at run time, with a **static checker** that catches
 obvious mismatches at compile time when you add type annotations. This chapter
@@ -331,8 +331,8 @@ age
 ```
 
 Reading a key that isn't there is a runtime error (`expected present map key, got
-absent key`), not `null`. `len(obj)` is rejected (`expected array or string, got
-map`); count `collections.keys(obj)` instead.
+absent key`), not `null`. `len(obj)` is the number of entries (a type error before
+0.15.57).
 
 ## Structs
 
