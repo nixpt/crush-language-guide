@@ -1,6 +1,6 @@
 # Standard Library
 
-> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).
+> Verified against crush-ast `v0.17.0` (`8237f27f`, 2027-01-01).
 
 Crush's "standard library" is a set of **capabilities** — dotted functions such
 as `str.split` and `math.sqrt` — that the host registers. It is *not* a module

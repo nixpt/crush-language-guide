@@ -1,6 +1,6 @@
 # Functions
 
-> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).
+> Verified against crush-ast `v0.17.0` (`8237f27f`, 2027-01-01).
 
 This chapter covers defining and calling functions. Named functions are
 top-level declarations, and they are also **values**: you can store one in a

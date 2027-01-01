@@ -95,14 +95,14 @@ crush-compile prog.cvms -o prog.cvm1 --cap io.print --name prog   # text assembl
 
 ## Version gates
 
-Every loader fails closed on an incompatible version, comparing the **major**
-component only (minor bumps stay compatible):
+Every loader fails closed on an incompatible version. CASM compares the **major**
+component only; CAST also refuses a **minor** newer than its own:
 
 | Format | Constant | Accepts | Error |
 |---|---|---|---|
 | CASM IR | `casm::CASM_VERSION = "1.0"` | `version` with major `1` (`"1.0"`, `"1.0.0"`, `"1.4"`) | `version mismatch at casm boundary: expected 1.0, found 2.0` |
 | CVM1 | `bytecode::VERSION = 3` | version byte `1` to `3` | `UnsupportedVersion(n)` |
-| CAST | `crush_cast::CAST_VERSION = "0.1.0"` | `cast_version` with major `0` | `version mismatch at cast boundary: expected 0.1.0, found …` |
+| CAST | `crush_cast::CAST_VERSION = "0.2.0"` | `cast_version` with major `0` and minor `0` to `2` | `version mismatch at cast boundary: expected 0.2.0, found …` |
 
 The old docs said `"version": "0.1"` for CASM; that is now rejected (major `0`).
 
@@ -112,7 +112,7 @@ The old docs said `"version": "0.1"` for CASM; that is now rejected (major `0`).
 { "version": "0.1", "functions": { "main": { "body": [ {"op": "halt"} ] } } }
 ```
 
-Every producer now writes `cast_version: "0.1.0"`, the front end included, so a
+Every producer now writes `cast_version: "0.2.0"`, the front end included, so a
 CAST dump from the compiler loads again with the versioned loader (from `v0.3.9`
 through `v0.9.0` the front end stamped `"1.0.0"`, which that loader rejected). See
 [CAST](../cast/index.md#serialization).

@@ -268,13 +268,15 @@ CBOR:
 | `.cast.json`, anything else | JSON (pretty-printed) |
 | `.castb`, `.cbor` | CBOR (`cbor4ii`), no header or magic |
 
-`Program::deserialize` / `load` check `cast_version` and refuse a different **major**
-than `CAST_VERSION` (`"0.1.0"`): `version mismatch at cast boundary: expected
-0.1.0, found …`. Every producer, the Crush front end included, writes `"0.1.0"`
-(from `v0.3.9` through `v0.9.0` the front end stamped `"1.0.0"` and the loader
-rejected its own output). A tree with major version `1` is refused:
+`Program::deserialize` / `load` check `cast_version` against `CAST_VERSION`
+(`"0.2.0"`) and refuse a different **major**, or a newer **minor**: `version
+mismatch at cast boundary: expected 0.2.0, found …`. So the `"0.1.0"` trees on these
+pages still load, and a `"0.3.0"` one would not. Every producer, the Crush front end
+included, writes `"0.2.0"` (from `v0.3.9` through `v0.9.0` the front end stamped
+`"1.0.0"` and the loader rejected its own output). A tree with major version `1` is
+refused:
 
-<!-- check: cast-load-fails version mismatch at cast boundary: expected 0.1.0, found 1.0.0 -->
+<!-- check: cast-load-fails version mismatch at cast boundary: expected 0.2.0, found 1.0.0 -->
 <!-- check: cast-json -->
 ```json
 { "cast_version": "1.0.0", "entry": "main", "lang": null,

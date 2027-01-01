@@ -1,6 +1,6 @@
 # Annotations
 
-> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).
+> Verified against crush-ast `v0.17.0` (`8237f27f`, 2027-01-01).
 
 An annotation is an `@name` form written before a declaration (or at the top of
 a file). Three kinds exist:

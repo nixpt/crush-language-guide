@@ -1,6 +1,6 @@
 # Import Styles
 
-> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03).
+> Verified against crush-ast `v0.17.0` (`8237f27f`, 2027-01-01).
 
 Crush has one import that loads Crush code, `import a.b`, resolved **at compile
 time** from `.crush` files (crush-ast CRUSH-110), and a few other forms. This page

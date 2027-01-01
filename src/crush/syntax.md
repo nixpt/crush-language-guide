@@ -1,6 +1,6 @@
 # Syntax and Grammar
 
-> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03): every runnable block on this
+> Verified against crush-ast `v0.17.0` (`8237f27f`, 2027-01-01): every runnable block on this
 > page was compiled and run with that build.
 
 This chapter covers the lexical structure and grammar that the Crush parser
@@ -200,17 +200,58 @@ print(a + b)
 3
 ```
 
-An expression cannot continue onto the next line, **even inside `()`, `[]` or
-`{}`**: the newline ends it, so a multi-line array, map or argument list is a parse
-error (`unexpected token in expression: newline`). Keep such expressions on one
-line, or build them with several statements. Blocks (`fn`/`if`/`while` bodies,
-lambda bodies, `match` arms) do span lines.
+Array, map and struct literals can span lines (since 0.14, CRUSH-345):
 
-<!-- check: error -->
 ```crush
 let a = [1,
   2]
+let m = {"x": 1,
+  "y": 2}
 print(a)
+print(m)
+```
+
+<!-- check: output -->
+```text
+[1, 2]
+{x: 1, y: 2}
+```
+
+So can anything inside `()` or `[]`: call arguments, parameter lists,
+parenthesised expressions and indexes, with a trailing comma if you like (since
+0.17, crush-ast #627):
+
+```crush
+fn add(
+  a,
+  b,
+) {
+  return a + b
+}
+print(add(
+  1,
+  2,
+))
+let total = (1 +
+  2)
+print(total)
+```
+
+<!-- check: output -->
+```text
+3
+3
+```
+
+**Outside** brackets a newline still ends the expression, so an operator at the end
+of a line is a parse error (`unexpected token in expression: newline`). Put the
+expression in `()`, or keep it on one line. Blocks (`fn`/`if`/`while` bodies, lambda
+bodies, `match` arms) do span lines.
+
+<!-- check: error -->
+```crush
+let total = 1 +
+  2
 ```
 
 ### Return values
@@ -237,10 +278,11 @@ Blocks are delimited by `{ }` and are used by functions, `if`, loops and
 `try`/`catch`. A bare block as a statement is not supported; use `if true { ... }`
 if you need one.
 
-Names resolve at **function level**, not per block: after a `let` inside an `if`
-or loop body, the name refers to that binding for the rest of the function (see
-[Variables](variables.md)). Each execution of a `let` does create a fresh
-binding, which is what a [closure](closures.md) captures.
+A `let` belongs to the **block** it is written in: after the `if` or loop body
+ends, the name means what it meant before (see [Variables](variables.md)). To
+update an outer variable from inside a block, assign without `let`. Each
+execution of a `let` creates a fresh binding, which is what a
+[closure](closures.md) captures.
 
 ## Variables and functions
 

@@ -1,6 +1,6 @@
 # Modules, Packages and Visibility
 
-> Verified against crush-ast `v0.13.0` (`dc0d0278`, 2026-12-03). Every behaviour on this
+> Verified against crush-ast `v0.17.0` (`8237f27f`, 2027-01-01). Every behaviour on this
 > page was run with that build. The programs live in the verified corpus,
 > [`examples/verified/modules/`](https://github.com/nixpt/crush-language-guide/tree/main/examples/verified/modules),
 > each with the modules it imports in a `NAME.files/` directory beside it, and
